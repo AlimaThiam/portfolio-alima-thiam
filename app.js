@@ -17,6 +17,56 @@ const projectsData = {
         demoLink: "",
         repoLink: ""
     },
+    "monbudget": {
+        title: "Mon Budget",
+        tag: "JavaScript / PWA / Firebase",
+        image: "assets/mon_budget.jpg",
+        description: "Application web gratuite pour gérer son budget au quotidien : argent du mois, dépenses, dépenses fixes, budgets par catégorie, épargne, bilan et conseils. Elle s'installe sur le téléphone comme une application et fonctionne sans connexion.",
+        features: [
+            "Application installable (PWA) qui fonctionne hors connexion grâce à un service worker",
+            "Comptes gratuits (e-mail ou Google) et synchronisation entre appareils avec Firebase",
+            "Règles de sécurité Firestore : chaque personne ne voit que son propre budget",
+            "Mois qui commence le jour de la paie, report du reste sur le mois suivant",
+            "Montants en franc CFA par défaut (euro, dirham, dollar au choix)",
+            "Sauvegarde et import des données (JSON) et calculs couverts par des tests automatisés"
+        ],
+        techs: ["HTML5", "CSS3", "JavaScript", "PWA / Service Worker", "Firebase (Auth, Firestore)", "Node.js (tests)", "Git"],
+        demoLink: "https://alimathiam.github.io/Mon-budget/",
+        repoLink: "https://github.com/AlimaThiam/Mon-budget"
+    },
+    "bernde": {
+        title: "Berndé By Kiné – Gestion des commandes et du stock",
+        tag: "Next.js / TypeScript / Supabase",
+        image: "assets/bernde_app.jpg",
+        description: "Application web mobile réalisée pour Berndé By Kiné, une activité de pâtisserie et de salé sur commande. Elle permet de suivre les commandes, la préparation en cuisine et le stock. J'ai d'abord conçu la maquette sur Figma, puis développé l'application (en cours). Les captures montrent la maquette avec des données fictives.",
+        features: [
+            "Maquette complète conçue sur Figma (accueil, commandes, nouvelle commande, production, stock)",
+            "Connexion sécurisée et données enregistrées en ligne avec Supabase",
+            "Catalogue des produits avec formats et prix",
+            "Prise de commande : client, produits, livraison ou retrait, acompte (espèces, Wave, Orange Money)",
+            "Liste et détail des commandes avec leur statut (reçue, en préparation, prête)",
+            "Écrans Cuisine et Stock pour suivre la préparation et les matières premières"
+        ],
+        techs: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "Figma", "Git"],
+        demoLink: "",
+        repoLink: ""
+    },
+    "juus": {
+        title: "JUUS – Site vitrine animé",
+        tag: "HTML5 / CSS3 / GSAP",
+        image: "assets/juus_site.jpg",
+        description: "Site vitrine animé pour une marque de jus fictive (bissap, bouye, gingembre, mangue). Il sert de modèle à présenter à des prospects et se personnalise rapidement pour un client : couleurs, textes et photos.",
+        features: [
+            "Animations au défilement avec GSAP et ScrollTrigger (gobelet qui suit la page, panneaux qui se recouvrent)",
+            "Écran d'introduction animé et titres révélés lettre par lettre",
+            "Défilement fluide (Lenis) et effets de parallaxe sur les fruits",
+            "Version mobile et respect du réglage « réduire les animations »",
+            "Images détourées et compressées en WebP, dessins SVG de secours si une photo manque"
+        ],
+        techs: ["HTML5", "CSS3", "JavaScript", "GSAP / ScrollTrigger", "Lenis", "SVG", "WebP"],
+        demoLink: "juus/",
+        repoLink: ""
+    },
     "4": {
         title: "Valentine Site",
         tag: "HTML5 / CSS3 / JavaScript",
@@ -239,6 +289,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const typingTextElement = document.querySelector(".typing-text");
     if (typingTextElement) {
         const roles = [
+            "Développeuse Full Stack",
             "Développeuse Web & Mobile",
             "Double Diplômée en Informatique (ISI / UNCHK)",
             "Spécialiste en Informatique de Gestion",

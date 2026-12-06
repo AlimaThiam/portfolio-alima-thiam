@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Couleur de la barre du navigateur sur téléphone (même crème que l'accueil) -->
+  <meta name="theme-color" content="#f3e9d8">
+  <title>JUUS — Jus pressés à Dakar</title>
+  <meta name="description" content="JUUS : bissap, bouye, gingembre et mangue pressés chaque matin. Zéro sucre ajouté.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-loading">
+
+  <!-- ============ Dessins réutilisables (gobelet, fruits, filtre liquide) ============ -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Gobelet : la couleur du jus = la propriété CSS "color" -->
+      <symbol id="cup" viewBox="0 0 120 210">
+        <rect x="64" y="0" width="9" height="80" rx="4" fill="#2e8b57" transform="rotate(14 68 60)" />
+        <path d="M12 72 C12 30 108 30 108 72 Z" fill="#ffffff" fill-opacity=".92" />
+        <path d="M26 66 q10 -18 22 -6 q10 -16 24 -4 q12 -14 24 4" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="5" stroke-linecap="round" />
+        <rect x="6" y="70" width="108" height="10" rx="5" fill="#ffffff" />
+        <path d="M14 80 H106 L94 196 Q60 206 26 196 Z" fill="currentColor" />
+        <path d="M84 80 H106 L94 196 Q88 198 78 200 Z" fill="#000" fill-opacity=".16" />
+        <path d="M24 88 H34 L42 186 H34 Z" fill="#fff" fill-opacity=".28" />
+        <circle cx="60" cy="140" r="19" fill="#fff" fill-opacity=".92" />
+        <text x="60" y="149" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="24" fill="#141014">J</text>
+      </symbol>
+
+      <!-- Fleur d'hibiscus (bissap) -->
+      <symbol id="f-bissap" viewBox="0 0 100 100">
+        <g fill="#c2185b">
+          <ellipse cx="50" cy="26" rx="16" ry="24" />
+          <ellipse cx="50" cy="26" rx="16" ry="24" transform="rotate(72 50 50)" />
+          <ellipse cx="50" cy="26" rx="16" ry="24" transform="rotate(144 50 50)" />
+          <ellipse cx="50" cy="26" rx="16" ry="24" transform="rotate(216 50 50)" />
+          <ellipse cx="50" cy="26" rx="16" ry="24" transform="rotate(288 50 50)" />
+        </g>
+        <circle cx="50" cy="50" r="10" fill="#7a0c33" />
+        <circle cx="50" cy="50" r="4" fill="#ffd54f" />
+      </symbol>
+
+      <!-- Fruit du baobab (bouye) -->
+      <symbol id="f-bouye" viewBox="0 0 100 100">
+        <path d="M50 2 V12" stroke="#5d4a2c" stroke-width="4" stroke-linecap="round" />
+        <ellipse cx="50" cy="56" rx="26" ry="40" fill="#8a9a5b" />
+        <ellipse cx="42" cy="44" rx="8" ry="16" fill="#fff" fill-opacity=".18" />
+        <rect x="34" y="60" width="14" height="12" rx="3" fill="#f3ead6" />
+        <rect x="52" y="70" width="12" height="11" rx="3" fill="#f3ead6" />
+      </symbol>
+
+      <!-- Racine de gingembre -->
+      <symbol id="f-gingembre" viewBox="0 0 100 100">
+        <g fill="#d8b36a">
+          <ellipse cx="44" cy="58" rx="30" ry="18" />
+          <ellipse cx="28" cy="38" rx="11" ry="17" transform="rotate(-20 28 38)" />
+          <ellipse cx="62" cy="34" rx="10" ry="18" transform="rotate(18 62 34)" />
+          <ellipse cx="76" cy="60" rx="14" ry="10" />
+        </g>
+        <path d="M24 62 h10 M50 66 h12" stroke="#b08a43" stroke-width="3" stroke-linecap="round" />
+      </symbol>
+
+      <!-- Mangue -->
+      <symbol id="f-mangue" viewBox="0 0 100 100">
+        <path d="M58 10 q10 -8 20 -4 q-6 10 -20 4" fill="#43a047" />
+        <path d="M52 12 C84 18 92 60 70 84 C52 104 16 92 14 62 C12 36 28 12 52 12 Z" fill="#ffb300" />
+        <path d="M52 12 C76 16 88 40 84 58 C70 40 52 30 34 26 C40 18 46 13 52 12 Z" fill="#ff7043" fill-opacity=".55" />
+        <ellipse cx="32" cy="56" rx="6" ry="14" fill="#fff" fill-opacity=".25" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ============ Écran d'intro ============ -->
+  <!-- Chargement : le gobelet se remplit pendant que les photos chargent,
+       puis il devient le gobelet principal de l'accueil -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader-cup">
+      <img class="lc-empty" src="images/cup-bissap.webp" alt="">
+      <img class="lc-full" src="images/cup-bissap.webp" alt="">
+    </div>
+    <div class="loader-meta">
+      <span>JUUS · Pressé ce matin</span>
+      <span class="loader-count">0%</span>
+    </div>
+  </div>
+
+  <!-- ============ Navigation ============ -->
+  <header class="nav">
+    <a href="#top" class="logo">JUUS</a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="#saveurs">Saveurs</a>
+      <a href="#manifeste">Manifeste</a>
+      <a href="#commander">Commander</a>
+    </nav>
+    <a href="#commander" class="nav-cta">Ouvert jusqu'à 23h</a>
+  </header>
+
+  <!-- Le gobelet qui reste fixé à l'écran pendant le défilement -->
+  <!--
+    Images : le site charge la photo (images/xxx.webp).
+    Si elle n'existe pas encore, data-fallback affiche le dessin SVG à la place.
+  -->
+  <div class="travel-cup" aria-hidden="true">
+    <img class="cup" src="images/cup-bissap.webp" alt="" data-fallback="#cup" data-viewbox="0 0 120 210" data-color="#b0123f">
+  </div>
+
+  <main id="top">
+
+    <!-- ============ 1. Accueil ============ -->
+    <section class="hero">
+      <p class="hero-kicker">Pressé ce matin · Dakar</p>
+      <h1 class="hero-title">PRESSÉ</h1>
+      <p class="hero-script">à la main</p>
+
+      <img class="cup hero-cup hc-1" data-side="left" src="images/cup-mangue.webp" alt="" data-fallback="#cup" data-viewbox="0 0 120 210" data-color="#ff9f1c">
+      <img class="cup hero-cup hc-2" data-side="left" src="images/cup-bouye.webp" alt="" data-fallback="#cup" data-viewbox="0 0 120 210" data-color="#e6d3a8">
+      <img class="cup hero-cup hc-3" data-side="right" src="images/cup-bissap.webp" alt="" data-fallback="#cup" data-viewbox="0 0 120 210" data-color="#b0123f">
+      <img class="cup hero-cup hc-4" data-side="right" src="images/cup-gingembre.webp" alt="" data-fallback="#cup" data-viewbox="0 0 120 210" data-color="#e8d14f">
+
+      <div class="hero-bottom">
+        <p>Bissap. Bouye. Gingembre. Mangue.<br>Zéro sucre ajouté, zéro excuse.</p>
+        <a href="#saveurs" class="btn">Choisis ton jus ↓</a>
+      </div>
+    </section>
+
+    <!-- ============ 2. Bande défilante ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>BISSAP <i class="star">✦</i> BOUYE <i class="star">✦</i> GINGEMBRE <i class="star">✦</i> MANGUE <i class="star">✦</i></span>
+        <span>BISSAP <i class="star">✦</i> BOUYE <i class="star">✦</i> GINGEMBRE <i class="star">✦</i> MANGUE <i class="star">✦</i></span>
+      </div>
+    </div>
+
+    <!-- ============ 3. Manifeste : le gobelet traverse les lettres ============ -->
+    <section class="manifesto" id="manifeste">
+      <div class="manifesto-inner">
+        <p class="manifesto-label">(Manifeste)</p>
+        <p class="manifesto-text">On ne mélange pas des fruits. <em>On les libère</em> — frais, forts et sans sucre ajouté.</p>
+      </div>
+      <!-- Ligne élastique sur laquelle le gobelet se pose -->
+      <svg class="string" aria-hidden="true"><path /></svg>
+      <div class="seeds" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============ 4. Section jaune ============ -->
+    <section class="play">
+      <p class="play-script">pas de règles, juste du fruit</p>
+
+      <h2 class="play-title" aria-label="Secoue ton matin">
+        <span class="line"><span>SEC<span class="fruit-letter" aria-hidden="true"><img src="images/fruit-bissap.webp" alt="" data-fallback="#f-bissap" data-viewbox="0 0 100 100"></span>UE</span></span>
+        <span class="line l2"><span>TON MATIN</span></span>
+      </h2>
+
+      <span class="sticker s1" data-rot="-10">Ouvert tard</span>
+      <span class="sticker s2" data-rot="7">100% fruit</span>
+      <span class="sticker s3" data-rot="-4">Zéro sucre ajouté</span>
+      <span class="sticker s4" data-rot="90">Livré en 30 min</span>
+
+      <span class="play-fruit pf1" aria-hidden="true"><img src="images/fruit-mangue.webp" alt="" data-fallback="#f-mangue" data-viewbox="0 0 100 100"></span>
+      <span class="play-fruit pf2" aria-hidden="true"><img src="images/fruit-gingembre.webp" alt="" data-fallback="#f-gingembre" data-viewbox="0 0 100 100"></span>
+      <span class="play-fruit pf3" aria-hidden="true"><img src="images/fruit-bouye.webp" alt="" data-fallback="#f-bouye" data-viewbox="0 0 100 100"></span>
+      <span class="play-fruit pf4" aria-hidden="true"><img src="images/fruit-bissap.webp" alt="" data-fallback="#f-bissap" data-viewbox="0 0 100 100"></span>
+
+      <a href="#saveurs" class="btn btn--dark play-cta">Pas de jus tiède →</a>
+    </section>
+
+    <!-- ============ 5. Les saveurs (panneaux qui s'empilent) ============ -->
+    <div class="flavors" id="saveurs">
+
+      <section class="flavor" style="--bg1:#55081f; --bg2:#c4173f; --accent:#ff5c8a; --shadow:rgba(40,0,10,.45);">
+        <div class="smoke" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="flavor-outline" aria-hidden="true"><span>BISSAP</span></div>
+        <span class="ff" data-depth="1.4" style="left:10%; top:18%"><img src="images/fruit-bissap.webp" alt="" data-fallback="#f-bissap" data-viewbox="0 0 100 100"></span>
+        <span class="ff" data-depth="0.8" style="left:24%; top:62%"><img src="images/fruit-bissap.webp" alt="" data-fallback="#f-bissap" data-viewbox="0 0 100 100"></span>
+        <span class="ff" data-depth="1.1" style="right:14%; top:14%"><img src="images/fruit-bissap.webp" alt="" data-fallback="#f-bissap" data-viewbox="0 0 100 100"></span>
+        <span class="ff" data-depth="1.6" style="right:22%; top:58%"><img src="images/fruit-bissap.webp" alt="" data-fallback="#f-bissap" data-viewbox="0 0 100 100"></span>
+        <div class="flavor-center">
+          <img class="cup flavor-cup" src="images/cup-bissap.webp" alt="Gobelet bissap" data-fallback="#cup" data-viewbox="0 0 120 210" data-color="#b0123f">
+          <h2 class="flavor-script">bissap</h2>
+        </div>
+        <div class="flavor-info">
+          <p class="num">01 / 04</p>
+          <p>Fleurs d'hibiscus infusées à froid toute la nuit, une pointe de menthe. Acide, profond, addictif.</p>
+        </div>
+        <div class="flavor-buy">
+          <span class="price">1 000 F</span>
+          <a href="#commander" class="btn">Je prends le rouge</a>
+        </div>
+      </section>
+
+      <section class="flavor" style="--bg1:#c9a77a; --bg2:#f5ead6; --accent:#ffffff; --fg:#2b1d12; --stroke:rgba(43,29,18,.22); --shadow:rgba(90,55,25,.3);">
+        <div class="smoke" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="flavor-outline" aria-hidden="true"><span>BOUYE</span></div>
+        <span class="ff" data-depth="1.2" style="left:12%; top:20%"><img src="images/fruit-bouye.webp" alt="" data-fallback="#f-bouye" data-viewbox="0 0 100 100"></span>
+        <span class="ff" data-depth="0.9" style="left:20%; top:64%"><img src="images/fruit-bouye.webp" alt="" data-fallback="#f-bouye" data-viewbox="0 0 100 100"></span>
+        <span class="ff" data-depth="1.5" style="right:12%; top:22%"><img src="images/fruit-bouye.webp" alt="" data-fallback="#f-bouye" data-viewbox="0 0 100 100"></span>
+        <span class="ff" data-depth="1.0" style="right:24%; top:66%"><img src="images/fruit-bouye.webp" alt="" data-fallback="#f-bouye" data-viewbox="0 0 100 100"></span>
+        <div class="flavor-center">
+          <img class="cup flavor-cup" src="images/cup-bouye.webp" alt="Gobelet bouye" data-fallback="#cup" data-viewbox="0 0 120 210" data-color="#e6d3a8">
+          <h2 class="flavor-script">bouye</h2>
+        </div>
+        <div class="flavor-info">
+          <p class="num">02 / 04</p>
+          <p>Pulpe de baobab, lait onctueux, vanille. Doux, épais, comme un dessert qui fait du bien.</p>
+        </div>
+        <div class="flavor-buy">
+          <span class="price">1 200 F</span>
+          <a href="#commander" class="btn">Donne-moi du baobab</a>
+        </div>
+      </section>
+
+      <section class="flavor" style="--bg1:#4f7a10; --bg2:#b6d43a; --accent:#f2ff8a; --shadow:rgba(30,50,0,.4);">
+        <div class="smoke" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="flavor-outline" aria-hidden="true"><span>GINGEMBRE</span></div>
+        <span class="ff" data-depth="1.3" style="left:9%; top:24%"><img src="images/fruit-gingembre.webp" alt="" data-fallback="#f-gingembre" data-viewbox="0 0 100 100"></span>
+        <span class="ff" data-depth="0.8" style="left:26%; top:66%"><img src="images/fruit-gingembre.webp" alt="" data-fallback="#f-gingembre" data-viewbox="0 0 100 100"></span>
+        <span class="ff" data-depth="1.6" style="right:10%; top:16%"><img src="images/fruit-gingembre.webp" alt="" data-fallback="#f-gingembre" data-viewbox="0 0 100 100"></span>
+        <span class="ff" data-depth="1.1" style="right:22%; top:60%"><img src="images/fruit-gingembre.webp" alt="" data-fallback="#f-gingembre" data-viewbox="0 0 100 100"></span>
+        <div class="flavor-center">
+          <img class="cup flavor-cup" src="images/cup-gingembre.webp" alt="Gobelet gingembre" data-fallback="#cup" data-viewbox="0 0 120 210" data-color="#e8d14f">
+          <h2 class="flavor-script">gingembre</h2>
+        </div>
+        <div class="flavor-info">
+          <p class="num">03 / 04</p>
+          <p>Gingembre frais râpé, citron vert, ananas. Ça réveille plus fort qu'un café.</p>
+        </div>
+        <div class="flavor-buy">
+          <span class="price">1 000 F</span>
+          <a href="#commander" class="btn">Ça pique ? Tant mieux</a>
+        </div>
+      </section>
+
+      <section class="flavor" style="--bg1:#a3300f; --bg2:#f2661d; --accent:#ffc46b; --shadow:rgba(80,20,0,.4);">
+        <div class="smoke" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="flavor-outline" aria-hidden="true"><span>MANGUE</span></div>
+        <span class="ff" data-depth="1.1" style="left:11%; top:16%"><img src="images/fruit-mangue.webp" alt="" data-fallback="#f-mangue" data-viewbox="0 0 100 100"></span>
+        <span class="ff" data-depth="1.5" style="left:22%; top:62%"><img src="images/fruit-mangue.webp" alt="" data-fallback="#f-mangue" data-viewbox="0 0 100 100"></span>
+        <span class="ff" data-depth="0.9" style="right:13%; top:20%"><img src="images/fruit-mangue.webp" alt="" data-fallback="#f-mangue" data-viewbox="0 0 100 100"></span>
+        <span class="ff" data-depth="1.3" style="right:20%; top:64%"><img src="images/fruit-mangue.webp" alt="" data-fallback="#f-mangue" data-viewbox="0 0 100 100"></span>
+        <div class="flavor-center">
+          <img class="cup flavor-cup" src="images/cup-mangue.webp" alt="Gobelet mangue" data-fallback="#cup" data-viewbox="0 0 120 210" data-color="#ff9f1c">
+          <h2 class="flavor-script">mangue</h2>
+        </div>
+        <div class="flavor-info">
+          <p class="num">04 / 04</p>
+          <p>Mangues kent bien mûres, une touche de passion. Le soleil de 14h, en gobelet.</p>
+        </div>
+        <div class="flavor-buy">
+          <span class="price">1 200 F</span>
+          <a href="#commander" class="btn">Mangue, maintenant</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ 6. Fin ============ -->
+    <section class="outro" id="commander">
+      <h2 class="outro-title">
+        <span class="line"><span>LE JUS N'EST PAS</span></span>
+        <span class="line"><span>UNE HABITUDE.</span></span>
+      </h2>
+      <p class="outro-script">c'est un style de vie</p>
+      <div class="outro-actions">
+        <!-- Remplacer "#" par le lien WhatsApp du client : https://wa.me/221XXXXXXXXX -->
+        <a class="btn" href="#">Commander sur WhatsApp</a>
+        <a class="btn btn--ghost" href="#saveurs">Revoir les saveurs</a>
+      </div>
+      <footer class="footer">
+        <span>© JUUS — Démo de concept</span>
+        <span>Dakar · 7j/7 · 8h–23h</span>
+        <span>Site réalisé par Ton Nom</span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <!-- Lenis : défilement fluide (le secret du rendu « moderne ») -->
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
