@@ -248,6 +248,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function closeMenu() {
         navbar.classList.remove("active");
         if (menuBtn) {
+            menuBtn.setAttribute("aria-expanded", "false");
             const icon = menuBtn.querySelector("i");
             icon.classList.replace("bx-x", "bx-menu");
         }
@@ -257,6 +258,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (menuBtn) {
         menuBtn.addEventListener("click", () => {
             navbar.classList.toggle("active");
+            menuBtn.setAttribute("aria-expanded", navbar.classList.contains("active") ? "true" : "false");
             const icon = menuBtn.querySelector("i");
             if (navbar.classList.contains("active")) {
                 icon.classList.replace("bx-menu", "bx-x");
@@ -287,7 +289,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 4. HERO SECTION TYPING EFFECT (EFFET D'ECRITURE)
     const typingTextElement = document.querySelector(".typing-text");
-    if (typingTextElement) {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (typingTextElement && !reduceMotion) {
         const roles = [
             "Développeuse Full Stack",
             "Développeuse Web & Mobile",
@@ -339,8 +342,12 @@ document.addEventListener("DOMContentLoaded", () => {
     filterButtons.forEach(btn => {
         btn.addEventListener("click", () => {
             // Retirer la classe active de tous les boutons et l'ajouter au clic
-            filterButtons.forEach(b => b.classList.remove("active"));
+            filterButtons.forEach(b => {
+                b.classList.remove("active");
+                b.setAttribute("aria-pressed", "false");
+            });
             btn.classList.add("active");
+            btn.setAttribute("aria-pressed", "true");
 
             const filterValue = btn.getAttribute("data-filter");
 
@@ -381,9 +388,10 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    projectCards.forEach(card => {
-        card.addEventListener("click", () => {
-            const projectId = card.getAttribute("data-project-id");
+    let lastFocused = null;
+
+    function openProject(projectId, trigger) {
+        {
             const data = projectsData[projectId];
             
             if (data) {
@@ -418,16 +426,36 @@ document.addEventListener("DOMContentLoaded", () => {
                 `;
 
                 // Ouverture de la modale
+                lastFocused = trigger || document.activeElement;
                 modal.classList.add("active");
+                modal.setAttribute("aria-hidden", "false");
                 document.body.style.overflow = "hidden"; // Bloque le défilement arrière
+                if (closeModalBtn) closeModalBtn.focus();
+            }
+        }
+    }
+
+    projectCards.forEach(card => {
+        card.addEventListener("click", () => openProject(card.getAttribute("data-project-id"), card));
+        card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                openProject(card.getAttribute("data-project-id"), card);
             }
         });
+    });
+
+    // Liens du relevé « Projets récents » (accueil)
+    document.querySelectorAll("[data-open-project]").forEach(btn => {
+        btn.addEventListener("click", () => openProject(btn.getAttribute("data-open-project"), btn));
     });
 
     // Fermeture de la modale
     function closeModal() {
         modal.classList.remove("active");
+        modal.setAttribute("aria-hidden", "true");
         document.body.style.overflow = ""; // Rétablit le défilement
+        if (lastFocused) lastFocused.focus();
     }
 
     if (closeModalBtn) {
@@ -517,30 +545,4 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // 8. ANIMATIONS D'ENTREE AU SCROLL (INTERSECTION OBSERVER)
-    const revealElements = document.querySelectorAll(".skills-card, .project-card, .timeline-item, .contact-card, .contact-form-container");
-    
-    // Styles de départ pour l'animation en CSS via JS
-    revealElements.forEach(el => {
-        el.style.opacity = "0";
-        el.style.transform = "translateY(30px)";
-        el.style.transition = "opacity 0.8s ease, transform 0.8s ease";
-    });
-
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = "1";
-                entry.target.style.transform = "translateY(0)";
-                observer.unobserve(entry.target); // S'assurer que l'animation ne se joue qu'une fois
-            }
-        });
-    }, {
-        threshold: 0.15,
-        rootMargin: "0px 0px -50px 0px"
-    });
-
-    revealElements.forEach(el => {
-        revealObserver.observe(el);
-    });
 });

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alima Thiam | Développeuse Full Stack – Web & Mobile</title>
     <meta name="description" content="Portfolio d'Alima Thiam, développeuse full stack (Angular, Python/FastAPI, Laravel, Flutter), double diplômée en développement web & mobile et en informatique de gestion (IAGE).">
-    
+
     <!-- Open Graph / SEO -->
     <meta property="og:title" content="Alima Thiam | Développeuse Full Stack – Web & Mobile">
     <meta property="og:description" content="Développeuse full stack (Angular, Python/FastAPI, Laravel, Flutter), double diplômée en développement web & mobile et en informatique de gestion.">
@@ -14,18 +14,19 @@
     <meta property="og:image" content="https://alimathiam.github.io/portfolio-alima-thiam/assets/profile.jpg">
     <meta property="og:locale" content="fr_FR">
     <meta name="twitter:card" content="summary">
-    
-    <!-- Polices Google Fonts -->
+    <meta name="theme-color" content="#edf2ea">
+
+    <!-- Police : Archivo (largeurs variables) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+
     <!-- Boxicons (Icônes) -->
     <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
-    
+
     <!-- Favicon -->
     <link rel="icon" type="image/jpeg" href="assets/favicon.jpg">
-    
+
     <!-- Feuille de style principale -->
     <link rel="stylesheet" href="style.css">
 </head>
@@ -34,11 +35,11 @@
     <!-- Barre de Navigation -->
     <header class="header">
         <a href="#home" class="logo">
-            <img src="assets/profile.jpg" alt="Alima Thiam" class="logo-img">
-            Alima <span>Thiam</span>
+            <img src="assets/profile.jpg" alt="" class="logo-img" width="36" height="36">
+            <span class="logo-name">Alima Thiam</span>
         </a>
-        
-        <nav class="navbar">
+
+        <nav class="navbar" aria-label="Navigation principale">
             <a href="#home" class="nav-link active">Accueil</a>
             <a href="#about" class="nav-link">À propos</a>
             <a href="#skills" class="nav-link">Compétences</a>
@@ -47,590 +48,482 @@
         </nav>
 
         <div class="header-actions">
-            <!-- Bouton Thème Sombre/Clair -->
-            <button id="theme-toggle" class="theme-toggle-btn" aria-label="Changer de thème">
-                <i class='bx bx-moon moon-icon'></i>
-                <i class='bx bx-sun sun-icon'></i>
+            <button id="theme-toggle" class="icon-btn" aria-label="Changer de thème">
+                <i class='bx bx-moon moon-icon' aria-hidden="true"></i>
+                <i class='bx bx-sun sun-icon' aria-hidden="true"></i>
             </button>
-            
-            <!-- Menu Hamburger Mobile -->
-            <button id="menu-btn" class="menu-btn" aria-label="Ouvrir le menu">
-                <i class='bx bx-menu'></i>
+            <button id="menu-btn" class="icon-btn menu-btn" aria-label="Ouvrir le menu" aria-expanded="false">
+                <i class='bx bx-menu' aria-hidden="true"></i>
             </button>
         </div>
     </header>
 
     <main>
-    <!-- Section Hero -->
-    <section class="hero-section" id="home">
-        <div class="hero-container">
+    <!-- Accueil : la page de garde du registre -->
+    <section class="hero" id="home">
+        <div class="page hero-grid">
             <div class="hero-content">
-                <span class="hero-subtitle">Bienvenue sur mon portfolio</span>
                 <h1 class="hero-title">Alima Thiam</h1>
-                <h2 class="hero-typing">
-                    <span class="typing-text"></span><span class="typed-cursor">|</span>
-                </h2>
+                <p class="hero-typing" aria-live="off">
+                    <span class="typing-text">Développeuse Full Stack</span><span class="typed-cursor" aria-hidden="true"></span>
+                </p>
                 <p class="hero-description">
                     Développeuse full stack : Angular, Python (FastAPI), Laravel et Flutter. Double diplômée en développement web & mobile et en informatique de gestion (IAGE), je conçois des applications web et mobiles utiles aux entreprises et à leurs utilisateurs.
                 </p>
                 <div class="hero-ctas">
-                    <a href="#contact" class="btn btn-primary">Me contacter <i class='bx bx-envelope'></i></a>
-                    <a href="CV_Alima_Thiam_Mobile.pdf" target="_blank" rel="noopener" class="btn btn-secondary" id="cv-download">Télécharger mon CV <i class='bx bx-download'></i></a>
-                    <a href="CV_Etudes_Alima_Thiam.pdf" target="_blank" rel="noopener" class="btn btn-secondary" id="cv-etudes">CV Études <i class='bx bx-book-open'></i></a>
+                    <a href="#contact" class="btn btn-primary">Me contacter</a>
+                    <a href="CV_Alima_Thiam_Mobile.pdf" target="_blank" rel="noopener" class="btn btn-secondary" id="cv-download"><i class='bx bx-download' aria-hidden="true"></i> Télécharger mon CV</a>
+                    <a href="CV_Etudes_Alima_Thiam.pdf" target="_blank" rel="noopener" class="btn btn-secondary" id="cv-etudes"><i class='bx bx-book-open' aria-hidden="true"></i> CV Études</a>
                 </div>
             </div>
-            
 
+            <!-- Relevé des projets récents -->
+            <div class="hero-ledger" aria-labelledby="hero-ledger-title">
+                <h2 class="ledger-caption" id="hero-ledger-title">Projets récents</h2>
+                <table class="ledger-table">
+                    <thead>
+                        <tr><th scope="col">Projet</th><th scope="col">Technologies</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><button type="button" class="ledger-link" data-open-project="bernde">Berndé By Kiné</button></td>
+                            <td>Next.js / TypeScript / Supabase</td>
+                        </tr>
+                        <tr>
+                            <td><button type="button" class="ledger-link" data-open-project="monbudget">Mon Budget</button></td>
+                            <td>JavaScript / PWA / Firebase</td>
+                        </tr>
+                        <tr>
+                            <td><button type="button" class="ledger-link" data-open-project="gmao">Application GMAO – SENELEC</button></td>
+                            <td>Flutter / Laravel / MySQL</td>
+                        </tr>
+                        <tr>
+                            <td><button type="button" class="ledger-link" data-open-project="juus">JUUS – Site vitrine animé</button></td>
+                            <td>HTML5 / CSS3 / GSAP</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr><td colspan="2"><a href="#projects" class="ledger-total">Voir tous les projets</a></td></tr>
+                    </tfoot>
+                </table>
+            </div>
         </div>
-        
-        <!-- Défilement vers le bas -->
-        <a href="#about" class="scroll-down" aria-label="Faire défiler vers le bas">
-            <i class='bx bx-chevron-down'></i>
-        </a>
     </section>
 
     <!-- Section À Propos -->
-    <section class="about-section section" id="about">
-        <div class="section-container">
-            <h2 class="section-title">À Propos De <span>Moi</span></h2>
-            <div class="underline"></div>
-            
+    <section class="section" id="about">
+        <div class="page">
+            <h2 class="section-title">À propos de moi</h2>
+
             <div class="about-grid">
                 <div class="about-info">
-                    <h3>Qui suis-je ?</h3>
+                    <h3 class="sub-title">Qui suis-je ?</h3>
                     <p>
                         Titulaire de deux licences en informatique, en gestion et en développement d'applications, je m'intéresse particulièrement aux systèmes d'information et à leur rôle dans l'optimisation des organisations.
                     </p>
                     <p>
                         Mes expériences en facturation, gestion administrative et développement m'ont permis d'allier compétences techniques et compréhension des processus métiers. Organisée, rigoureuse et impliquée, je souhaite évoluer dans un environnement alliant informatique et gestion.
                     </p>
-                    <div class="personal-details">
-                        <div class="detail-item">
-                            <span class="detail-label">Recherche :</span>
-                            <span class="detail-val">Stage ou emploi</span>
+                    <dl class="fiche">
+                        <div class="fiche-row">
+                            <dt>Recherche</dt>
+                            <dd>Stage ou emploi</dd>
                         </div>
-                        <div class="detail-item">
-                            <span class="detail-label">Disponibilité :</span>
-                            <span class="detail-val">Immédiate (en parallèle de mon master à distance)</span>
+                        <div class="fiche-row">
+                            <dt>Disponibilité</dt>
+                            <dd>Immédiate (en parallèle de mon master à distance)</dd>
                         </div>
-                        <div class="detail-item">
-                            <span class="detail-label">Localisation :</span>
-                            <span class="detail-val">Tivaouane Peulh, Dakar – Sénégal (présentiel à Dakar ou à l'étranger, télétravail accepté)</span>
+                        <div class="fiche-row">
+                            <dt>Localisation</dt>
+                            <dd>Tivaouane Peulh, Dakar – Sénégal (présentiel à Dakar ou à l'étranger, télétravail accepté)</dd>
                         </div>
-                    </div>
-                    
-                    <h3 style="margin-top: 40px;">Mes Formations</h3>
-                    <div class="timeline">
-                        <div class="timeline-item">
-                            <div class="timeline-dot"></div>
-                            <div class="timeline-date">Depuis octobre 2026</div>
-                            <h4 class="timeline-title">Université Cheikh Hamidou Kane (UNCHK)</h4>
-                            <p class="timeline-desc">Master en conception et développement d'applications web, full stack et gaming (à distance, en cours).</p>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-dot"></div>
-                            <div class="timeline-date">2021 - 2024</div>
-                            <h4 class="timeline-title">Université Cheikh Hamidou Kane (UNCHK)</h4>
-                            <p class="timeline-desc">Licence en Informatique – Option Développement Web & Mobile. Formation spécialisée en développement d'applications web et mobiles.</p>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-dot"></div>
-                            <div class="timeline-date">2021 - 2024</div>
-                            <h4 class="timeline-title">Institut Supérieur d'Informatique (ISI)</h4>
-                            <p class="timeline-desc">Licence en Informatique Appliquée à la Gestion des Entreprises (IAGE). Diplôme délivré par l'ISI.</p>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-dot"></div>
-                            <div class="timeline-date">2020 - 2021</div>
-                            <h4 class="timeline-title">Les Pédagogues</h4>
-                            <p class="timeline-desc">Baccalauréat en Sciences Sociales et Humaines (L2).</p>
-                        </div>
-                    </div>
+                    </dl>
+
+                    <h3 class="sub-title">Mes formations</h3>
+                    <ol class="ledger-list">
+                        <li class="ledger-row">
+                            <span class="ledger-date">Depuis octobre 2026</span>
+                            <div class="ledger-entry">
+                                <h4 class="entry-title">Université Cheikh Hamidou Kane (UNCHK)</h4>
+                                <p class="entry-desc">Master en conception et développement d'applications web, full stack et gaming (à distance, en cours).</p>
+                            </div>
+                        </li>
+                        <li class="ledger-row">
+                            <span class="ledger-date">2021 - 2024</span>
+                            <div class="ledger-entry">
+                                <h4 class="entry-title">Université Cheikh Hamidou Kane (UNCHK)</h4>
+                                <p class="entry-desc">Licence en Informatique – Option Développement Web & Mobile. Formation spécialisée en développement d'applications web et mobiles.</p>
+                            </div>
+                        </li>
+                        <li class="ledger-row">
+                            <span class="ledger-date">2021 - 2024</span>
+                            <div class="ledger-entry">
+                                <h4 class="entry-title">Institut Supérieur d'Informatique (ISI)</h4>
+                                <p class="entry-desc">Licence en Informatique Appliquée à la Gestion des Entreprises (IAGE). Diplôme délivré par l'ISI.</p>
+                            </div>
+                        </li>
+                        <li class="ledger-row">
+                            <span class="ledger-date">2020 - 2021</span>
+                            <div class="ledger-entry">
+                                <h4 class="entry-title">Les Pédagogues</h4>
+                                <p class="entry-desc">Baccalauréat en Sciences Sociales et Humaines (L2).</p>
+                            </div>
+                        </li>
+                    </ol>
                 </div>
-                
+
                 <div class="about-timeline">
-                    <h3>Expériences Professionnelles</h3>
-                    <div class="timeline">
-                        <div class="timeline-item">
-                            <div class="timeline-dot"></div>
-                            <div class="timeline-date">06 Juin - 30 Septembre 2026</div>
-                            <h4 class="timeline-title">Stage - Développement d'Application</h4>
-                            <h5 class="timeline-company">SENELEC</h5>
-                            <ul class="timeline-bullets">
-                                <li>Participation au développement d'une application web et mobile GMAO</li>
-                                <li>Travail en équipe sur les phases de conception et de développement</li>
-                                <li>Respect des délais et des procédures de gestion de projet</li>
-                            </ul>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-dot"></div>
-                            <div class="timeline-date">23 Février - 24 Avril 2026</div>
-                            <h4 class="timeline-title">Stage - Administration & Gestion Financière</h4>
-                            <h5 class="timeline-company">HÔPITAL PRINCIPAL DE DAKAR - Caisse Centrale</h5>
-                            <ul class="timeline-bullets">
-                                <li>Contrôle de conformité des pièces comptables et factures usagers</li>
-                                <li>Identification des patients via le Numéro Unique Patient (NUP)</li>
-                                <li>Facturation des soins externes et encaissement à la caisse</li>
-                                <li>Suivi des créances, archivage administratif et accueil du public</li>
-                            </ul>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-dot"></div>
-                            <div class="timeline-date">Octobre - Novembre 2025</div>
-                            <h4 class="timeline-title">Stage - Développement d'Application</h4>
-                            <h5 class="timeline-company">SENELEC</h5>
-                            <ul class="timeline-bullets">
-                                <li>Conception et développement de modules métier pour une application de gestion</li>
-                                <li>Back-end en Python, front-end web en Angular et application mobile en Flutter</li>
-                                <li>Collaboration active au sein de l'équipe de développement</li>
-                            </ul>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-dot"></div>
-                            <div class="timeline-date">1er au 30 Septembre 2025</div>
-                            <h4 class="timeline-title">Stage - Comptabilité (Recouvrement & Trésorerie)</h4>
-                            <h5 class="timeline-company">HÔPITAL PRINCIPAL DE DAKAR</h5>
-                            <ul class="timeline-bullets">
-                                <li>Vérification de conformité et pointage des factures et règlements</li>
-                                <li>Décharge, traitement et suivi des chèques et encaissements</li>
-                                <li>Enregistrement et suivi des créances patients</li>
-                            </ul>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-dot"></div>
-                            <div class="timeline-date">Septembre à Novembre 2023</div>
-                            <h4 class="timeline-title">Stage - Informatique & Support Technique</h4>
-                            <h5 class="timeline-company">HÔPITAL PRINCIPAL DE DAKAR</h5>
-                            <ul class="timeline-bullets">
-                                <li>Maintenance préventive et curative du parc informatique</li>
-                                <li>Installation, configuration des postes clients et assistance réseau</li>
-                                <li>Assistance technique et support aux utilisateurs</li>
-                            </ul>
-                        </div>
-                    </div>
+                    <h3 class="sub-title">Expériences professionnelles</h3>
+                    <ol class="ledger-list">
+                        <li class="ledger-row">
+                            <span class="ledger-date">06 Juin - 30 Septembre 2026</span>
+                            <div class="ledger-entry">
+                                <h4 class="entry-title">Stage - Développement d'Application</h4>
+                                <p class="entry-company">SENELEC</p>
+                                <ul class="entry-bullets">
+                                    <li>Participation au développement d'une application web et mobile GMAO</li>
+                                    <li>Travail en équipe sur les phases de conception et de développement</li>
+                                    <li>Respect des délais et des procédures de gestion de projet</li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="ledger-row">
+                            <span class="ledger-date">23 Février - 24 Avril 2026</span>
+                            <div class="ledger-entry">
+                                <h4 class="entry-title">Stage - Administration & Gestion Financière</h4>
+                                <p class="entry-company">HÔPITAL PRINCIPAL DE DAKAR - Caisse Centrale</p>
+                                <ul class="entry-bullets">
+                                    <li>Contrôle de conformité des pièces comptables et factures usagers</li>
+                                    <li>Identification des patients via le Numéro Unique Patient (NUP)</li>
+                                    <li>Facturation des soins externes et encaissement à la caisse</li>
+                                    <li>Suivi des créances, archivage administratif et accueil du public</li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="ledger-row">
+                            <span class="ledger-date">Octobre - Novembre 2025</span>
+                            <div class="ledger-entry">
+                                <h4 class="entry-title">Stage - Développement d'Application</h4>
+                                <p class="entry-company">SENELEC</p>
+                                <ul class="entry-bullets">
+                                    <li>Conception et développement de modules métier pour une application de gestion</li>
+                                    <li>Back-end en Python, front-end web en Angular et application mobile en Flutter</li>
+                                    <li>Collaboration active au sein de l'équipe de développement</li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="ledger-row">
+                            <span class="ledger-date">1er au 30 Septembre 2025</span>
+                            <div class="ledger-entry">
+                                <h4 class="entry-title">Stage - Comptabilité (Recouvrement & Trésorerie)</h4>
+                                <p class="entry-company">HÔPITAL PRINCIPAL DE DAKAR</p>
+                                <ul class="entry-bullets">
+                                    <li>Vérification de conformité et pointage des factures et règlements</li>
+                                    <li>Décharge, traitement et suivi des chèques et encaissements</li>
+                                    <li>Enregistrement et suivi des créances patients</li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="ledger-row">
+                            <span class="ledger-date">Septembre à Novembre 2023</span>
+                            <div class="ledger-entry">
+                                <h4 class="entry-title">Stage - Informatique & Support Technique</h4>
+                                <p class="entry-company">HÔPITAL PRINCIPAL DE DAKAR</p>
+                                <ul class="entry-bullets">
+                                    <li>Maintenance préventive et curative du parc informatique</li>
+                                    <li>Installation, configuration des postes clients et assistance réseau</li>
+                                    <li>Assistance technique et support aux utilisateurs</li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ol>
                 </div>
             </div>
 
-            <!-- Bloc Langues, Engagements & Hobbies -->
-            <div class="about-extra-grid">
-                <div class="extra-card">
-                    <h3 class="extra-card-title"><i class='bx bx-award extra-card-icon'></i>Activités, Responsabilités & Hobbies</h3>
-                    <ul class="extra-list">
-                        <li class="extra-list-item">
-                            <i class='bx bx-check-circle extra-check-icon'></i>
-                            <span class="extra-list-text"><strong>Adjointe de la commission féminine</strong> - Amicale des Étudiants et Anciens (AMEA) – ISI</span>
-                        </li>
-                        <li class="extra-list-item">
-                            <i class='bx bx-check-circle extra-check-icon'></i>
-                            <span class="extra-list-text"><strong>Présidente du gouvernement scolaire</strong> - École Plus</span>
-                        </li>
-                        <li class="extra-list-item">
-                            <i class='bx bx-check-circle extra-check-icon'></i>
-                            <span class="extra-list-text"><strong>Responsable du gouvernement scolaire</strong> - en classe de 3ème</span>
-                        </li>
-                        <li class="extra-list-item">
-                            <i class='bx bx-palette extra-check-icon'></i>
-                            <span class="extra-list-text"><strong>Hobbies :</strong> Veille technologique & IA, Lecture, Design & Projets créatifs</span>
-                        </li>
-                        <li class="extra-list-item">
-                            <i class='bx bx-video extra-check-icon'></i>
-                            <span class="extra-list-text"><strong>Créatrice de contenu</strong> - TikTok, plus de 200 000 abonnés</span>
-                        </li>
+            <!-- Langues, engagements & hobbies -->
+            <div class="about-extra">
+                <div class="extra-block">
+                    <h3 class="sub-title">Activités, responsabilités & hobbies</h3>
+                    <ul class="plain-rows">
+                        <li><strong>Adjointe de la commission féminine</strong> - Amicale des Étudiants et Anciens (AMEA) – ISI</li>
+                        <li><strong>Présidente du gouvernement scolaire</strong> - École Plus</li>
+                        <li><strong>Responsable du gouvernement scolaire</strong> - en classe de 3ème</li>
+                        <li><strong>Hobbies :</strong> Veille technologique & IA, Lecture, Design & Projets créatifs</li>
+                        <li><strong>Créatrice de contenu</strong> - TikTok, plus de 200 000 abonnés</li>
                     </ul>
                 </div>
-                <div class="extra-card">
-                    <h3 class="extra-card-title"><i class='bx bx-globe extra-card-icon'></i>Langues Parlées</h3>
-                    <ul class="extra-list">
-                        <li class="lang-item">
-                            <span class="lang-name"><strong>Wolof</strong></span>
-                            <span class="lang-badge">Langue maternelle</span>
-                        </li>
-                        <li class="lang-item">
-                            <span class="lang-name"><strong>Français</strong></span>
-                            <span class="lang-badge">Niveau professionnel</span>
-                        </li>
-                        <li class="lang-item">
-                            <span class="lang-name"><strong>Anglais</strong></span>
-                            <span class="lang-badge">Intermédiaire (B1)</span>
-                        </li>
+                <div class="extra-block">
+                    <h3 class="sub-title">Langues parlées</h3>
+                    <ul class="plain-rows lang-rows">
+                        <li><strong>Wolof</strong><span>Langue maternelle</span></li>
+                        <li><strong>Français</strong><span>Niveau professionnel</span></li>
+                        <li><strong>Anglais</strong><span>Intermédiaire (B1)</span></li>
                     </ul>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Section Compétences (Skills) -->
-    <section class="skills-section section" id="skills">
-        <div class="section-container">
-            <h2 class="section-title">Mes <span>Compétences</span></h2>
-            <div class="underline"></div>
-            
+    <!-- Section Compétences -->
+    <section class="section section-sheet" id="skills">
+        <div class="page">
+            <h2 class="section-title">Mes compétences</h2>
+
             <div class="skills-grid">
-                <!-- Bloc 1 : Développement -->
-                <div class="skills-card">
-                    <div class="skills-icon-header">
-                        <i class='bx bx-code-block'></i>
-                    </div>
-                    <h3>Développement Web & Mobile</h3>
+                <div class="skills-block">
+                    <h3 class="sub-title">Développement Web & Mobile</h3>
                     <ul class="skills-list">
-                        <li>
-                            <span class="skill-name">JavaScript / HTML / CSS</span>
-                            <div class="skill-bar"><div class="skill-progress" style="width: 90%"></div></div>
-                        </li>
-                        <li>
-                            <span class="skill-name">PHP / Laravel</span>
-                            <div class="skill-bar"><div class="skill-progress" style="width: 80%"></div></div>
-                        </li>
-                        <li>
-                            <span class="skill-name">Python / FastAPI</span>
-                            <div class="skill-bar"><div class="skill-progress" style="width: 70%"></div></div>
-                        </li>
-                        <li>
-                            <span class="skill-name">Angular</span>
-                            <div class="skill-bar"><div class="skill-progress" style="width: 65%"></div></div>
-                        </li>
-                        <li>
-                            <span class="skill-name">C# / .NET Core</span>
-                            <div class="skill-bar"><div class="skill-progress" style="width: 80%"></div></div>
-                        </li>
-                        <li>
-                            <span class="skill-name">Mobile (Android / Flutter)</span>
-                            <div class="skill-bar"><div class="skill-progress" style="width: 75%"></div></div>
-                        </li>
-                        <li>
-                            <span class="skill-name">WinDev / WLanguage</span>
-                            <div class="skill-bar"><div class="skill-progress" style="width: 85%"></div></div>
-                        </li>
-                    </ul>
-                </div>
-                
-                <!-- Bloc 2 : Données & BI -->
-                <div class="skills-card">
-                    <div class="skills-icon-header">
-                        <i class='bx bx-data'></i>
-                    </div>
-                    <h3>Gestion de Données & BI</h3>
-                    <ul class="skills-list">
-                        <li>
-                            <span class="skill-name">Bases de données (MySQL, SQL Server, HFSQL)</span>
-                            <div class="skill-bar"><div class="skill-progress" style="width: 90%"></div></div>
-                        </li>
-                        <li>
-                            <span class="skill-name">Modélisation (UML, Merise)</span>
-                            <div class="skill-bar"><div class="skill-progress" style="width: 85%"></div></div>
-                        </li>
-                        <li>
-                            <span class="skill-name">Power BI (Rapports & DAX)</span>
-                            <div class="skill-bar"><div class="skill-progress" style="width: 80%"></div></div>
-                        </li>
-                        <li>
-                            <span class="skill-name">Analyse de données (Excel)</span>
-                            <div class="skill-bar"><div class="skill-progress" style="width: 85%"></div></div>
-                        </li>
+                        <li><span class="skill-name">JavaScript / HTML / CSS</span><span class="skill-val">90&nbsp;%</span></li>
+                        <li><span class="skill-name">PHP / Laravel</span><span class="skill-val">80&nbsp;%</span></li>
+                        <li><span class="skill-name">Python / FastAPI</span><span class="skill-val">70&nbsp;%</span></li>
+                        <li><span class="skill-name">Angular</span><span class="skill-val">65&nbsp;%</span></li>
+                        <li><span class="skill-name">C# / .NET Core</span><span class="skill-val">80&nbsp;%</span></li>
+                        <li><span class="skill-name">Mobile (Android / Flutter)</span><span class="skill-val">75&nbsp;%</span></li>
+                        <li><span class="skill-name">WinDev / WLanguage</span><span class="skill-val">85&nbsp;%</span></li>
                     </ul>
                 </div>
 
-                <!-- Bloc 3 : Gestion & Comptabilité -->
-                <div class="skills-card">
-                    <div class="skills-icon-header">
-                        <i class='bx bx-calculator'></i>
-                    </div>
-                    <h3>Comptabilité & Gestion</h3>
+                <div class="skills-block">
+                    <h3 class="sub-title">Gestion de Données & BI</h3>
                     <ul class="skills-list">
-                        <li>
-                            <span class="skill-name">Saisie & Suivi des opérations</span>
-                            <div class="skill-bar"><div class="skill-progress" style="width: 85%"></div></div>
-                        </li>
-                        <li>
-                            <span class="skill-name">Facturation & Gestion des créances</span>
-                            <div class="skill-bar"><div class="skill-progress" style="width: 90%"></div></div>
-                        </li>
-                        <li>
-                            <span class="skill-name">Gestion administrative & Archivage</span>
-                            <div class="skill-bar"><div class="skill-progress" style="width: 85%"></div></div>
-                        </li>
-                        <li>
-                            <span class="skill-name">Outils Bureautiques (Word, Excel, Outlook)</span>
-                            <div class="skill-bar"><div class="skill-progress" style="width: 95%"></div></div>
-                        </li>
+                        <li><span class="skill-name">Bases de données (MySQL, SQL Server, HFSQL)</span><span class="skill-val">90&nbsp;%</span></li>
+                        <li><span class="skill-name">Modélisation (UML, Merise)</span><span class="skill-val">85&nbsp;%</span></li>
+                        <li><span class="skill-name">Power BI (Rapports & DAX)</span><span class="skill-val">80&nbsp;%</span></li>
+                        <li><span class="skill-name">Analyse de données (Excel)</span><span class="skill-val">85&nbsp;%</span></li>
                     </ul>
                 </div>
-                
-                <!-- Bloc 4 : Outils & Soft Skills -->
-                <div class="skills-card">
-                    <div class="skills-icon-header">
-                        <i class='bx bx-user-voice'></i>
-                    </div>
-                    <h3>Outils & Soft Skills</h3>
+
+                <div class="skills-block">
+                    <h3 class="sub-title">Comptabilité & Gestion</h3>
                     <ul class="skills-list">
-                        <li>
-                            <span class="skill-name">Git / GitHub / GitLab</span>
-                            <div class="skill-bar"><div class="skill-progress" style="width: 85%"></div></div>
-                        </li>
-                        <li>
-                            <span class="skill-name">Design UI/UX (Figma)</span>
-                            <div class="skill-bar"><div class="skill-progress" style="width: 80%"></div></div>
-                        </li>
-                        <li>
-                            <span class="skill-name">IDEs (Visual Studio, VS Code)</span>
-                            <div class="skill-bar"><div class="skill-progress" style="width: 90%"></div></div>
-                        </li>
+                        <li><span class="skill-name">Saisie & Suivi des opérations</span><span class="skill-val">85&nbsp;%</span></li>
+                        <li><span class="skill-name">Facturation & Gestion des créances</span><span class="skill-val">90&nbsp;%</span></li>
+                        <li><span class="skill-name">Gestion administrative & Archivage</span><span class="skill-val">85&nbsp;%</span></li>
+                        <li><span class="skill-name">Outils Bureautiques (Word, Excel, Outlook)</span><span class="skill-val">95&nbsp;%</span></li>
+                    </ul>
+                </div>
+
+                <div class="skills-block">
+                    <h3 class="sub-title">Outils & Soft Skills</h3>
+                    <ul class="skills-list">
+                        <li><span class="skill-name">Git / GitHub / GitLab</span><span class="skill-val">85&nbsp;%</span></li>
+                        <li><span class="skill-name">Design UI/UX (Figma)</span><span class="skill-val">80&nbsp;%</span></li>
+                        <li><span class="skill-name">IDEs (Visual Studio, VS Code)</span><span class="skill-val">90&nbsp;%</span></li>
                     </ul>
                     <h4 class="soft-skills-title">Qualités</h4>
-                    <div class="soft-skills-tags">
-                        <span class="soft-skill-tag">Rigueur & Organisation</span>
-                        <span class="soft-skill-tag">Travail en équipe / Agilité</span>
-                        <span class="soft-skill-tag">Sens du service</span>
-                        <span class="soft-skill-tag">Confidentialité</span>
-                        <span class="soft-skill-tag">Autonomie</span>
-                    </div>
+                    <p class="soft-skills">
+                        <span>Rigueur & Organisation</span>
+                        <span>Travail en équipe / Agilité</span>
+                        <span>Sens du service</span>
+                        <span>Confidentialité</span>
+                        <span>Autonomie</span>
+                    </p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Section Projets -->
-    <section class="projects-section section" id="projects">
-        <div class="section-container">
-            <h2 class="section-title">Mes <span>Projets</span> Réalisés</h2>
-            <div class="underline"></div>
-            
-            <!-- Boutons de filtrage -->
-            <div class="project-filters">
-                <button class="filter-btn active" data-filter="all">Tous</button>
-                <button class="filter-btn" data-filter="gestion">Applications de gestion</button>
-                <button class="filter-btn" data-filter="web">Sites web</button>
+    <section class="section" id="projects">
+        <div class="page">
+            <h2 class="section-title">Mes projets réalisés</h2>
+
+            <div class="project-filters" role="group" aria-label="Filtrer les projets">
+                <button class="filter-btn active" data-filter="all" aria-pressed="true">Tous</button>
+                <button class="filter-btn" data-filter="gestion" aria-pressed="false">Applications de gestion</button>
+                <button class="filter-btn" data-filter="web" aria-pressed="false">Sites web</button>
             </div>
-            
-            <!-- Grille de Projets -->
+
             <div class="projects-grid">
-                
-                <div class="project-card" data-category="gestion" data-project-id="gmao">
+
+                <article class="project-card" data-category="gestion" data-project-id="gmao" tabindex="0" role="button" aria-label="Voir les détails : Application GMAO – SENELEC">
                     <div class="project-img-container">
                         <img src="assets/gmao_senelec.svg" alt="Application GMAO SENELEC" class="project-img" loading="lazy">
-                        <div class="project-overlay">
-                            <span class="view-details-btn">Voir les détails <i class='bx bx-plus-circle'></i></span>
-                        </div>
                     </div>
                     <div class="project-info">
                         <span class="project-tag">Flutter / Laravel / MySQL</span>
                         <h3>Application GMAO – SENELEC</h3>
                         <p>Application web et mobile de gestion de la maintenance du parc technique, réalisée en équipe pendant mon stage...</p>
+                        <span class="view-details">Voir les détails</span>
                     </div>
-                </div>
-                
-                <div class="project-card" data-category="gestion" data-project-id="bernde">
+                </article>
+
+                <article class="project-card" data-category="gestion" data-project-id="bernde" tabindex="0" role="button" aria-label="Voir les détails : Berndé By Kiné">
                     <div class="project-img-container">
                         <img src="assets/bernde_app.jpg" alt="Berndé By Kiné – application de gestion des commandes et du stock" class="project-img" loading="lazy">
-                        <div class="project-overlay">
-                            <span class="view-details-btn">Voir les détails <i class='bx bx-plus-circle'></i></span>
-                        </div>
                     </div>
                     <div class="project-info">
                         <span class="project-tag">Next.js / TypeScript / Supabase</span>
                         <h3>Berndé By Kiné</h3>
                         <p>Application de gestion des commandes et du stock pour une pâtisserie, de la maquette Figma au développement...</p>
+                        <span class="view-details">Voir les détails</span>
                     </div>
-                </div>
-                
-                <div class="project-card" data-category="gestion" data-project-id="monbudget">
+                </article>
+
+                <article class="project-card" data-category="gestion" data-project-id="monbudget" tabindex="0" role="button" aria-label="Voir les détails : Mon Budget">
                     <div class="project-img-container">
                         <img src="assets/mon_budget.jpg" alt="Mon Budget" class="project-img" loading="lazy" style="object-position: top;">
-                        <div class="project-overlay">
-                            <span class="view-details-btn">Voir les détails <i class='bx bx-plus-circle'></i></span>
-                        </div>
                     </div>
                     <div class="project-info">
                         <span class="project-tag">JavaScript / PWA / Firebase</span>
                         <h3>Mon Budget</h3>
                         <p>Application web installable de gestion de budget : dépenses, épargne, bilan, hors connexion et synchronisée...</p>
+                        <span class="view-details">Voir les détails</span>
                     </div>
-                </div>
-                
-                <div class="project-card" data-category="gestion" data-project-id="7">
+                </article>
+
+                <article class="project-card" data-category="gestion" data-project-id="7" tabindex="0" role="button" aria-label="Voir les détails : Yaram Jangat">
                     <div class="project-img-container">
-                        <img src="assets/yaram_jangat.png" alt="Yaram Jangat" class="project-img" loading="lazy" style="object-position: center;">
-                        <div class="project-overlay">
-                            <span class="view-details-btn">Voir les détails <i class='bx bx-plus-circle'></i></span>
-                        </div>
+                        <img src="assets/yaram_jangat.png" alt="Yaram Jangat" class="project-img" loading="lazy">
                     </div>
                     <div class="project-info">
                         <span class="project-tag">WinDev / HFSQL / WLanguage</span>
                         <h3>Yaram Jangat</h3>
                         <p>Application de bureau de gestion de rendez-vous et de suivi médical des patients réalisée pour ma soutenance...</p>
+                        <span class="view-details">Voir les détails</span>
                     </div>
-                </div>
-                
-                <div class="project-card" data-category="gestion" data-project-id="8">
+                </article>
+
+                <article class="project-card" data-category="gestion" data-project-id="8" tabindex="0" role="button" aria-label="Voir les détails : GesSchool">
                     <div class="project-img-container">
-                        <img src="assets/ges_school.jpg" alt="GesSchool" class="project-img" loading="lazy" style="object-position: center;">
-                        <div class="project-overlay">
-                            <span class="view-details-btn">Voir les détails <i class='bx bx-plus-circle'></i></span>
-                        </div>
+                        <img src="assets/ges_school.jpg" alt="GesSchool" class="project-img" loading="lazy">
                     </div>
                     <div class="project-info">
                         <span class="project-tag">C# / SQL Server / Windows Forms</span>
                         <h3>GesSchool</h3>
                         <p>Application de bureau de gestion d'établissement scolaire pilotant l'administration des élèves, classes et notes...</p>
+                        <span class="view-details">Voir les détails</span>
                     </div>
-                </div>
-                
-                <div class="project-card" data-category="gestion" data-project-id="9">
+                </article>
+
+                <article class="project-card" data-category="gestion" data-project-id="9" tabindex="0" role="button" aria-label="Voir les détails : Gestion des Ventes">
                     <div class="project-img-container">
-                        <img src="assets/gestion_ventes.jpg" alt="Gestion des Ventes" class="project-img" loading="lazy" style="object-position: center;">
-                        <div class="project-overlay">
-                            <span class="view-details-btn">Voir les détails <i class='bx bx-plus-circle'></i></span>
-                        </div>
+                        <img src="assets/gestion_ventes.jpg" alt="Gestion des Ventes" class="project-img" loading="lazy">
                     </div>
                     <div class="project-info">
                         <span class="project-tag">C# / Windows Forms / SQL Server</span>
                         <h3>Gestion des Ventes</h3>
                         <p>Logiciel Windows Form d'administration de transactions commerciales, facturation et suivi d'inventaire...</p>
+                        <span class="view-details">Voir les détails</span>
                     </div>
-                </div>
-                
-                <div class="project-card" data-category="gestion" data-project-id="10">
+                </article>
+
+                <article class="project-card" data-category="gestion" data-project-id="10" tabindex="0" role="button" aria-label="Voir les détails : MDIParent MySQL">
                     <div class="project-img-container">
-                        <img src="assets/mdi_parent_mysql.jpg" alt="MDIParent MySQL" class="project-img" loading="lazy" style="object-position: center;">
-                        <div class="project-overlay">
-                            <span class="view-details-btn">Voir les détails <i class='bx bx-plus-circle'></i></span>
-                        </div>
+                        <img src="assets/mdi_parent_mysql.jpg" alt="MDIParent MySQL" class="project-img" loading="lazy">
                     </div>
                     <div class="project-info">
                         <span class="project-tag">C# / MySQL / Windows Forms</span>
                         <h3>MDIParent MySQL</h3>
                         <p>Application d'administration multi-fenêtres (MDI Parent) connectée dynamiquement à une base MySQL...</p>
+                        <span class="view-details">Voir les détails</span>
                     </div>
-                </div>
-                
-                <div class="project-card" data-category="gestion" data-project-id="11">
+                </article>
+
+                <article class="project-card" data-category="gestion" data-project-id="11" tabindex="0" role="button" aria-label="Voir les détails : CRUD Scolaire">
                     <div class="project-img-container">
-                        <img src="assets/crud_scolaire.jpg" alt="CRUD Scolaire" class="project-img" loading="lazy" style="object-position: center;">
-                        <div class="project-overlay">
-                            <span class="view-details-btn">Voir les détails <i class='bx bx-plus-circle'></i></span>
-                        </div>
+                        <img src="assets/crud_scolaire.jpg" alt="CRUD Scolaire" class="project-img" loading="lazy">
                     </div>
                     <div class="project-info">
                         <span class="project-tag">C# / Windows Forms / SQL Server</span>
                         <h3>CRUD Scolaire</h3>
                         <p>Un projet d'application de gestion d'étudiants implémentant les opérations fondamentales de CRUD...</p>
+                        <span class="view-details">Voir les détails</span>
                     </div>
-                </div>
-                
-                <div class="project-card" data-category="web" data-project-id="juus">
+                </article>
+
+                <article class="project-card" data-category="web" data-project-id="juus" tabindex="0" role="button" aria-label="Voir les détails : JUUS – Site vitrine animé">
                     <div class="project-img-container">
                         <img src="assets/juus_site.jpg" alt="JUUS – Site vitrine animé" class="project-img" loading="lazy">
-                        <div class="project-overlay">
-                            <span class="view-details-btn">Voir les détails <i class='bx bx-plus-circle'></i></span>
-                        </div>
                     </div>
                     <div class="project-info">
                         <span class="project-tag">HTML5 / CSS3 / GSAP</span>
                         <h3>JUUS – Site vitrine animé</h3>
                         <p>Site vitrine animé pour une marque de jus, avec animations au défilement en GSAP...</p>
+                        <span class="view-details">Voir les détails</span>
                     </div>
-                </div>
-                
-                <div class="project-card" data-category="web" data-project-id="6">
+                </article>
+
+                <article class="project-card" data-category="web" data-project-id="6" tabindex="0" role="button" aria-label="Voir les détails : Portfolio Personnel">
                     <div class="project-img-container">
                         <img src="assets/portfolio_site.png" alt="Portfolio Personnel" class="project-img" loading="lazy">
-                        <div class="project-overlay">
-                            <span class="view-details-btn">Voir les détails <i class='bx bx-plus-circle'></i></span>
-                        </div>
                     </div>
                     <div class="project-info">
                         <span class="project-tag">HTML5 / CSS3 / JavaScript</span>
                         <h3>Portfolio Personnel</h3>
                         <p>Conception et développement de ce portfolio professionnel complet intégrant un mode sombre dynamique...</p>
+                        <span class="view-details">Voir les détails</span>
                     </div>
-                </div>
-                
-                <div class="project-card" data-category="web" data-project-id="4">
+                </article>
+
+                <article class="project-card" data-category="web" data-project-id="4" tabindex="0" role="button" aria-label="Voir les détails : Valentine Site">
                     <div class="project-img-container">
                         <img src="assets/valentine_site.jpg" alt="Valentine Site" class="project-img" loading="lazy">
-                        <div class="project-overlay">
-                            <span class="view-details-btn">Voir les détails <i class='bx bx-plus-circle'></i></span>
-                        </div>
                     </div>
                     <div class="project-info">
                         <span class="project-tag">HTML5 / CSS3 / JavaScript</span>
                         <h3>Valentine Site</h3>
                         <p>Un site internet interactif et romantique créé spécialement pour la Saint-Valentin avec animations CSS...</p>
+                        <span class="view-details">Voir les détails</span>
                     </div>
-                </div>
-                
-                <div class="project-card" data-category="web" data-project-id="5">
+                </article>
+
+                <article class="project-card" data-category="web" data-project-id="5" tabindex="0" role="button" aria-label="Voir les détails : Neenawaw">
                     <div class="project-img-container">
                         <img src="assets/neenawaw.jpg" alt="Neenawaw" class="project-img" loading="lazy" style="object-position: top;">
-                        <div class="project-overlay">
-                            <span class="view-details-btn">Voir les détails <i class='bx bx-plus-circle'></i></span>
-                        </div>
                     </div>
                     <div class="project-info">
                         <span class="project-tag">HTML5 / CSS3 / JavaScript</span>
                         <h3>Neenawaw</h3>
                         <p>Site de storytelling interactif pour une demande en mariage, avec compte à rebours et carte de localisation...</p>
+                        <span class="view-details">Voir les détails</span>
                     </div>
-                </div>
-                
+                </article>
+
             </div>
         </div>
     </section>
 
     <!-- Section Contact -->
-    <section class="contact-section section" id="contact">
-        <div class="section-container">
-            <h2 class="section-title">Me <span>Contacter</span></h2>
-            <div class="underline"></div>
-            
+    <section class="section section-sheet" id="contact">
+        <div class="page">
+            <h2 class="section-title">Me contacter</h2>
+
             <div class="contact-grid">
-                <!-- Infos de contact -->
                 <div class="contact-info">
-                    <h3>Parlons de vos besoins</h3>
-                    
-                    <div class="contact-cards">
-                        <div class="contact-card">
-                            <i class='bx bx-envelope'></i>
-                            <div>
-                                <h4>Email</h4>
-                                <p><a href="mailto:alimathiam48@gmail.com">alimathiam48@gmail.com</a></p>
-                            </div>
+                    <h3 class="sub-title">Parlons de vos besoins</h3>
+
+                    <dl class="fiche contact-fiche">
+                        <div class="fiche-row">
+                            <dt>Email</dt>
+                            <dd><a href="mailto:alimathiam48@gmail.com">alimathiam48@gmail.com</a></dd>
                         </div>
-                        
-                        <div class="contact-card">
-                            <i class='bx bx-phone'></i>
-                            <div>
-                                <h4>Téléphone</h4>
-                                <p><a href="tel:+221776847316">+221 77 684 73 16</a></p>
-                            </div>
+                        <div class="fiche-row">
+                            <dt>Téléphone</dt>
+                            <dd><a href="tel:+221776847316">+221 77 684 73 16</a></dd>
                         </div>
-                        
-                        <div class="contact-card">
-                            <i class='bx bx-map'></i>
-                            <div>
-                                <h4>Localisation</h4>
-                                <p>Tivaouane Peulh, Dakar (présentiel à Dakar ou à l'étranger, télétravail accepté)</p>
-                            </div>
+                        <div class="fiche-row">
+                            <dt>Localisation</dt>
+                            <dd>Tivaouane Peulh, Dakar (présentiel à Dakar ou à l'étranger, télétravail accepté)</dd>
                         </div>
-                    </div>
-                    
+                    </dl>
+
                     <div class="social-links">
-                        <a href="https://github.com/AlimaThiam" target="_blank" rel="noopener" aria-label="GitHub"><i class='bx bxl-github'></i></a>
-                        <a href="https://www.linkedin.com/in/alima-thiam-11053b235" target="_blank" rel="noopener" aria-label="LinkedIn"><i class='bx bxl-linkedin-square'></i></a>
+                        <a href="https://github.com/AlimaThiam" target="_blank" rel="noopener"><i class='bx bxl-github' aria-hidden="true"></i> GitHub</a>
+                        <a href="https://www.linkedin.com/in/alima-thiam-11053b235" target="_blank" rel="noopener"><i class='bx bxl-linkedin-square' aria-hidden="true"></i> LinkedIn</a>
                     </div>
                 </div>
-                
-                <!-- Formulaire de contact -->
+
                 <div class="contact-form-container">
                     <form id="contact-form" action="https://formsubmit.co/alimathiam48@gmail.com" method="POST" class="contact-form">
                         <div class="form-group-row">
                             <div class="form-group">
                                 <label for="name">Nom / Entreprise</label>
-                                <input type="text" id="name" name="name" required placeholder="Votre nom ou entreprise">
+                                <input type="text" id="name" name="name" required placeholder="Votre nom ou entreprise" autocomplete="organization">
                             </div>
                             <div class="form-group">
                                 <label for="email">Adresse Email</label>
-                                <input type="email" id="email" name="email" required placeholder="nom@exemple.com">
+                                <input type="email" id="email" name="email" required placeholder="nom@exemple.com" autocomplete="email">
                             </div>
                         </div>
                         <div class="form-group">
@@ -641,12 +534,12 @@
                             <label for="message">Message</label>
                             <textarea id="message" name="message" rows="5" required placeholder="Votre message détaillé..."></textarea>
                         </div>
-                        
+
                         <button type="submit" class="btn btn-primary btn-submit">
-                            Envoyer le message <i class='bx bx-paper-plane'></i>
+                            Envoyer le message
                         </button>
-                        
-                        <div id="form-status" class="form-status"></div>
+
+                        <div id="form-status" class="form-status" role="status"></div>
                     </form>
                 </div>
             </div>
@@ -655,58 +548,50 @@
 
     </main>
 
-    <!-- Pied de page -->
     <footer class="footer">
-        <p>&copy; 2026 Alima Thiam. Tous droits réservés. Conçu avec passion pour l'informatique de gestion.</p>
+        <div class="page">
+            <p>&copy; 2026 Alima Thiam. Tous droits réservés. Conçu avec passion pour l'informatique de gestion.</p>
+        </div>
     </footer>
 
-    <!-- Conteneur de la Modale Interactive de Projet -->
-    <div id="project-modal" class="modal">
-        <div class="modal-content glass">
-            <span class="close-modal"><i class='bx bx-x'></i></span>
+    <!-- Modale de détail d'un projet -->
+    <div id="project-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-title" aria-hidden="true">
+        <div class="modal-content">
+            <button type="button" class="close-modal" aria-label="Fermer"><i class='bx bx-x' aria-hidden="true"></i></button>
             <div class="modal-grid">
                 <div class="modal-img-wrapper">
-                    <img src="" alt="" id="modal-project-img" class="modal-project-img">
+                    <img alt="" id="modal-project-img" class="modal-project-img">
                 </div>
                 <div class="modal-details">
                     <span class="modal-project-tag" id="modal-project-tag"></span>
                     <h3 id="modal-project-title"></h3>
-                    
+
                     <div class="modal-section">
                         <h4>Description</h4>
                         <p id="modal-project-description"></p>
                     </div>
-                    
+
                     <div class="modal-section">
                         <h4>Fonctionnalités clés</h4>
-                        <ul id="modal-project-features" class="modal-list">
-                            <!-- Rempli par JavaScript -->
-                        </ul>
+                        <ul id="modal-project-features" class="modal-list"></ul>
                     </div>
-                    
+
                     <div class="modal-section" id="modal-project-perspectives-section" style="display: none;">
                         <h4>Bilan & Améliorations futures</h4>
-                        <ul id="modal-project-perspectives" class="modal-list">
-                            <!-- Rempli par JavaScript -->
-                        </ul>
+                        <ul id="modal-project-perspectives" class="modal-list"></ul>
                     </div>
-                    
+
                     <div class="modal-section">
                         <h4>Technologies & Outils</h4>
-                        <div id="modal-project-techs" class="modal-tech-tags">
-                            <!-- Rempli par JavaScript -->
-                        </div>
+                        <div id="modal-project-techs" class="modal-tech-tags"></div>
                     </div>
-                    
-                    <div class="modal-actions" id="modal-project-links">
-                        <!-- Rempli par JavaScript (Boutons démo, GitHub, etc.) -->
-                    </div>
+
+                    <div class="modal-actions" id="modal-project-links"></div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Scripts JavaScript -->
     <script src="app.js"></script>
 </body>
 </html>
