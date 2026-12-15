@@ -302,6 +302,7 @@ document.addEventListener("DOMContentLoaded", () => {
         let roleIndex = 0;
         let charIndex = 0;
         let isDeleting = false;
+        let cycled = false;
         let typingDelay = 100;
         let erasingDelay = 50;
         let newTextDelay = 2000; // Pause avant d'effacer le rôle actuel
@@ -320,6 +321,12 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             if (!isDeleting && charIndex === currentRole.length) {
+                // Un seul tour des rôles : on s'arrête sur le premier (pas de boucle infinie)
+                if (roleIndex === 0 && cycled) {
+                    const cursor = document.querySelector(".typed-cursor");
+                    if (cursor) cursor.classList.add("done");
+                    return;
+                }
                 typingDelay = newTextDelay;
                 isDeleting = true;
             } else if (isDeleting && charIndex === 0) {
@@ -327,6 +334,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 roleIndex = (roleIndex + 1) % roles.length;
                 typingDelay = 500;
             }
+
+            if (roleIndex === roles.length - 1) cycled = true;
 
             setTimeout(type, typingDelay);
         }
@@ -427,6 +436,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 // Ouverture de la modale
                 lastFocused = trigger || document.activeElement;
+                // Lien direct vers ce projet (à envoyer à un recruteur)
+                history.replaceState(null, "", "#projet-" + projectId);
                 modal.classList.add("active");
                 modal.setAttribute("aria-hidden", "false");
                 document.body.style.overflow = "hidden"; // Bloque le défilement arrière
@@ -445,7 +456,18 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // Liens du relevé « Projets récents » (accueil)
+    // Ouverture directe si l'adresse contient #projet-<id>
+    function openFromHash() {
+        if (!location.hash.startsWith("#projet-")) return;
+        const id = location.hash.slice("#projet-".length);
+        if (projectsData[id] && !modal.classList.contains("active")) {
+            openProject(id, document.getElementById("projet-" + id));
+        }
+    }
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+
+    // Écrans « Projets récents » de l'accueil
     document.querySelectorAll("[data-open-project]").forEach(btn => {
         btn.addEventListener("click", () => openProject(btn.getAttribute("data-open-project"), btn));
     });
@@ -455,6 +477,9 @@ document.addEventListener("DOMContentLoaded", () => {
         modal.classList.remove("active");
         modal.setAttribute("aria-hidden", "true");
         document.body.style.overflow = ""; // Rétablit le défilement
+        if (location.hash.startsWith("#projet-")) {
+            history.replaceState(null, "", location.pathname + location.search);
+        }
         if (lastFocused) lastFocused.focus();
     }
 

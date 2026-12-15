@@ -14,12 +14,12 @@
     <meta property="og:image" content="https://alimathiam.github.io/portfolio-alima-thiam/assets/profile.jpg">
     <meta property="og:locale" content="fr_FR">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#edf2ea">
+    <meta name="theme-color" content="#b01552">
 
-    <!-- Police : Archivo (largeurs variables) -->
+    <!-- Police : Bricolage Grotesque -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
 
     <!-- Boxicons (Icônes) -->
     <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
@@ -28,17 +28,15 @@
     <link rel="icon" type="image/jpeg" href="assets/favicon.jpg">
 
     <!-- Feuille de style principale -->
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261215b">
 </head>
 <body>
 
-    <!-- Barre de Navigation -->
     <header class="header">
         <a href="#home" class="logo">
             <img src="assets/profile.jpg" alt="" class="logo-img" width="36" height="36">
             <span class="logo-name">Alima Thiam</span>
         </a>
-
         <nav class="navbar" aria-label="Navigation principale">
             <a href="#home" class="nav-link active">Accueil</a>
             <a href="#about" class="nav-link">À propos</a>
@@ -46,7 +44,6 @@
             <a href="#projects" class="nav-link">Projets</a>
             <a href="#contact" class="nav-link">Contact</a>
         </nav>
-
         <div class="header-actions">
             <button id="theme-toggle" class="icon-btn" aria-label="Changer de thème">
                 <i class='bx bx-moon moon-icon' aria-hidden="true"></i>
@@ -59,11 +56,10 @@
     </header>
 
     <main>
-    <!-- Accueil : la page de garde du registre -->
     <section class="hero" id="home">
-        <div class="page hero-grid">
+        <div class="hero-inner">
             <div class="hero-content">
-                <h1 class="hero-title">Alima Thiam</h1>
+                <h1 class="hero-title">Alima<br>Thiam</h1>
                 <p class="hero-typing" aria-live="off">
                     <span class="typing-text">Développeuse Full Stack</span><span class="typed-cursor" aria-hidden="true"></span>
                 </p>
@@ -73,48 +69,47 @@
                 <div class="hero-ctas">
                     <a href="#contact" class="btn btn-primary">Me contacter</a>
                     <a href="CV_Alima_Thiam_Mobile.pdf" target="_blank" rel="noopener" class="btn btn-secondary" id="cv-download"><i class='bx bx-download' aria-hidden="true"></i> Télécharger mon CV</a>
-                    <a href="CV_Etudes_Alima_Thiam.pdf" target="_blank" rel="noopener" class="btn btn-secondary" id="cv-etudes"><i class='bx bx-book-open' aria-hidden="true"></i> CV Études</a>
+                    
                 </div>
+                <p class="hero-more">Pour une candidature d'études : <a href="CV_Etudes_Alima_Thiam.pdf" target="_blank" rel="noopener" id="cv-etudes">CV Études (PDF)</a></p>
             </div>
 
-            <!-- Relevé des projets récents -->
-            <div class="hero-ledger" aria-labelledby="hero-ledger-title">
-                <h2 class="ledger-caption" id="hero-ledger-title">Projets récents</h2>
-                <table class="ledger-table">
-                    <thead>
-                        <tr><th scope="col">Projet</th><th scope="col">Technologies</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><button type="button" class="ledger-link" data-open-project="bernde">Berndé By Kiné</button></td>
-                            <td>Next.js / TypeScript / Supabase</td>
-                        </tr>
-                        <tr>
-                            <td><button type="button" class="ledger-link" data-open-project="monbudget">Mon Budget</button></td>
-                            <td>JavaScript / PWA / Firebase</td>
-                        </tr>
-                        <tr>
-                            <td><button type="button" class="ledger-link" data-open-project="gmao">Application GMAO – SENELEC</button></td>
-                            <td>Flutter / Laravel / MySQL</td>
-                        </tr>
-                        <tr>
-                            <td><button type="button" class="ledger-link" data-open-project="juus">JUUS – Site vitrine animé</button></td>
-                            <td>HTML5 / CSS3 / GSAP</td>
-                        </tr>
-                    </tbody>
-                    <tfoot>
-                        <tr><td colspan="2"><a href="#projects" class="ledger-total">Voir tous les projets</a></td></tr>
-                    </tfoot>
-                </table>
+            <div class="hero-feed" aria-label="Projets récents">
+                <button type="button" class="hero-screen hero-screen-phone" data-open-project="bernde" style="--i:0">
+                    <span class="device device-phone"><img src="assets/bernde_accueil.jpg" alt=""></span>
+                    <span class="hero-screen-title">Berndé By Kiné</span>
+                    <span class="tags">
+                        <span class="tag tag-code">Next.js · TypeScript</span>
+                        <span class="tag tag-gestion">Commandes et stock</span>
+                    </span>
+                </button>
+                <button type="button" class="hero-screen hero-screen-phone" data-open-project="monbudget" style="--i:1">
+                    <span class="device device-phone"><img src="assets/mon_budget.jpg" alt=""></span>
+                    <span class="hero-screen-title">Mon Budget</span>
+                    <span class="tags">
+                        <span class="tag tag-code">JavaScript · PWA</span>
+                        <span class="tag tag-gestion">Budget et épargne</span>
+                    </span>
+                </button>
+                <button type="button" class="hero-screen hero-screen-phone" data-open-project="gmao" style="--i:2">
+                    <span class="device device-phone"><img src="assets/gmao_mobile.svg" alt=""></span>
+                    <span class="hero-screen-title">GMAO SENELEC</span>
+                    <span class="tags">
+                        <span class="tag tag-code">Flutter · Laravel</span>
+                        <span class="tag tag-gestion">Maintenance du parc</span>
+                    </span>
+                </button>
             </div>
         </div>
+        <p class="legend">
+            <span class="tag tag-code">Code</span> ce que j'ai développé
+            <span class="tag tag-gestion">Gestion</span> le besoin de l'entreprise
+        </p>
     </section>
 
-    <!-- Section À Propos -->
     <section class="section" id="about">
         <div class="page">
             <h2 class="section-title">À propos de moi</h2>
-
             <div class="about-grid">
                 <div class="about-info">
                     <h3 class="sub-title">Qui suis-je ?</h3>
@@ -143,6 +138,7 @@
                     <ol class="ledger-list">
                         <li class="ledger-row">
                             <span class="ledger-date">Depuis octobre 2026</span>
+                            <span class="row-tags"><span class="tag tag-code">Code</span></span>
                             <div class="ledger-entry">
                                 <h4 class="entry-title">Université Cheikh Hamidou Kane (UNCHK)</h4>
                                 <p class="entry-desc">Master en conception et développement d'applications web, full stack et gaming (à distance, en cours).</p>
@@ -150,6 +146,7 @@
                         </li>
                         <li class="ledger-row">
                             <span class="ledger-date">2021 - 2024</span>
+                            <span class="row-tags"><span class="tag tag-code">Code</span></span>
                             <div class="ledger-entry">
                                 <h4 class="entry-title">Université Cheikh Hamidou Kane (UNCHK)</h4>
                                 <p class="entry-desc">Licence en Informatique – Option Développement Web & Mobile. Formation spécialisée en développement d'applications web et mobiles.</p>
@@ -157,6 +154,7 @@
                         </li>
                         <li class="ledger-row">
                             <span class="ledger-date">2021 - 2024</span>
+                            <span class="row-tags"><span class="tag tag-code">Code</span><span class="tag tag-gestion">Gestion</span></span>
                             <div class="ledger-entry">
                                 <h4 class="entry-title">Institut Supérieur d'Informatique (ISI)</h4>
                                 <p class="entry-desc">Licence en Informatique Appliquée à la Gestion des Entreprises (IAGE). Diplôme délivré par l'ISI.</p>
@@ -171,12 +169,12 @@
                         </li>
                     </ol>
                 </div>
-
                 <div class="about-timeline">
                     <h3 class="sub-title">Expériences professionnelles</h3>
                     <ol class="ledger-list">
                         <li class="ledger-row">
                             <span class="ledger-date">06 Juin - 30 Septembre 2026</span>
+                            <span class="row-tags"><span class="tag tag-code">Code</span></span>
                             <div class="ledger-entry">
                                 <h4 class="entry-title">Stage - Développement d'Application</h4>
                                 <p class="entry-company">SENELEC</p>
@@ -189,6 +187,7 @@
                         </li>
                         <li class="ledger-row">
                             <span class="ledger-date">23 Février - 24 Avril 2026</span>
+                            <span class="row-tags"><span class="tag tag-gestion">Gestion</span></span>
                             <div class="ledger-entry">
                                 <h4 class="entry-title">Stage - Administration & Gestion Financière</h4>
                                 <p class="entry-company">HÔPITAL PRINCIPAL DE DAKAR - Caisse Centrale</p>
@@ -202,6 +201,7 @@
                         </li>
                         <li class="ledger-row">
                             <span class="ledger-date">Octobre - Novembre 2025</span>
+                            <span class="row-tags"><span class="tag tag-code">Code</span></span>
                             <div class="ledger-entry">
                                 <h4 class="entry-title">Stage - Développement d'Application</h4>
                                 <p class="entry-company">SENELEC</p>
@@ -214,6 +214,7 @@
                         </li>
                         <li class="ledger-row">
                             <span class="ledger-date">1er au 30 Septembre 2025</span>
+                            <span class="row-tags"><span class="tag tag-gestion">Gestion</span></span>
                             <div class="ledger-entry">
                                 <h4 class="entry-title">Stage - Comptabilité (Recouvrement & Trésorerie)</h4>
                                 <p class="entry-company">HÔPITAL PRINCIPAL DE DAKAR</p>
@@ -226,6 +227,7 @@
                         </li>
                         <li class="ledger-row">
                             <span class="ledger-date">Septembre à Novembre 2023</span>
+                            <span class="row-tags"><span class="tag tag-code">Code</span></span>
                             <div class="ledger-entry">
                                 <h4 class="entry-title">Stage - Informatique & Support Technique</h4>
                                 <p class="entry-company">HÔPITAL PRINCIPAL DE DAKAR</p>
@@ -239,7 +241,6 @@
                     </ol>
                 </div>
             </div>
-
             <!-- Langues, engagements & hobbies -->
             <div class="about-extra">
                 <div class="extra-block">
@@ -264,13 +265,11 @@
         </div>
     </section>
 
-    <!-- Section Compétences -->
-    <section class="section section-sheet" id="skills">
+    <section class="section section-tint" id="skills">
         <div class="page">
             <h2 class="section-title">Mes compétences</h2>
-
             <div class="skills-grid">
-                <div class="skills-block">
+                <div class="skills-block skills-code">
                     <h3 class="sub-title">Développement Web & Mobile</h3>
                     <ul class="skills-list">
                         <li><span class="skill-name">JavaScript / HTML / CSS</span><span class="skill-val">90&nbsp;%</span></li>
@@ -283,7 +282,7 @@
                     </ul>
                 </div>
 
-                <div class="skills-block">
+                <div class="skills-block skills-code">
                     <h3 class="sub-title">Gestion de Données & BI</h3>
                     <ul class="skills-list">
                         <li><span class="skill-name">Bases de données (MySQL, SQL Server, HFSQL)</span><span class="skill-val">90&nbsp;%</span></li>
@@ -293,7 +292,7 @@
                     </ul>
                 </div>
 
-                <div class="skills-block">
+                <div class="skills-block skills-gestion">
                     <h3 class="sub-title">Comptabilité & Gestion</h3>
                     <ul class="skills-list">
                         <li><span class="skill-name">Saisie & Suivi des opérations</span><span class="skill-val">85&nbsp;%</span></li>
@@ -323,160 +322,192 @@
         </div>
     </section>
 
-    <!-- Section Projets -->
     <section class="section" id="projects">
         <div class="page">
             <h2 class="section-title">Mes projets réalisés</h2>
-
             <div class="project-filters" role="group" aria-label="Filtrer les projets">
                 <button class="filter-btn active" data-filter="all" aria-pressed="true">Tous</button>
                 <button class="filter-btn" data-filter="gestion" aria-pressed="false">Applications de gestion</button>
                 <button class="filter-btn" data-filter="web" aria-pressed="false">Sites web</button>
             </div>
-
             <div class="projects-grid">
-
-                <article class="project-card" data-category="gestion" data-project-id="gmao" tabindex="0" role="button" aria-label="Voir les détails : Application GMAO – SENELEC">
-                    <div class="project-img-container">
-                        <img src="assets/gmao_senelec.svg" alt="Application GMAO SENELEC" class="project-img" loading="lazy">
+                <article class="project-card" id="projet-gmao" data-category="gestion" data-project-id="gmao" tabindex="0" role="button" aria-label="Voir les détails : Application GMAO – SENELEC">
+                    <div class="screen">
+                        <div class="device device-phone"><img src="assets/gmao_mobile.svg" alt="Illustration de l'application mobile GMAO SENELEC" class="project-img" loading="lazy"></div>
                     </div>
                     <div class="project-info">
-                        <span class="project-tag">Flutter / Laravel / MySQL</span>
+                        <span class="screen-context">Stage SENELEC, 2026</span>
                         <h3>Application GMAO – SENELEC</h3>
                         <p>Application web et mobile de gestion de la maintenance du parc technique, réalisée en équipe pendant mon stage...</p>
-                        <span class="view-details">Voir les détails</span>
+                        <div class="tags">
+                            <span class="tag tag-code" title="Technologies">Flutter / Laravel / MySQL</span>
+                            <span class="tag tag-gestion" title="Ce que ça règle">Maintenance du parc</span>
+                        </div>
                     </div>
                 </article>
 
-                <article class="project-card" data-category="gestion" data-project-id="bernde" tabindex="0" role="button" aria-label="Voir les détails : Berndé By Kiné">
-                    <div class="project-img-container">
-                        <img src="assets/bernde_app.jpg" alt="Berndé By Kiné – application de gestion des commandes et du stock" class="project-img" loading="lazy">
+                <article class="project-card" id="projet-bernde" data-category="gestion" data-project-id="bernde" tabindex="0" role="button" aria-label="Voir les détails : Berndé By Kiné">
+                    <div class="screen">
+                        <div class="device device-phone"><img src="assets/bernde_accueil.jpg" alt="Berndé By Kiné – application de gestion des commandes et du stock" class="project-img" loading="lazy"></div>
                     </div>
                     <div class="project-info">
-                        <span class="project-tag">Next.js / TypeScript / Supabase</span>
+                        <span class="screen-context">Pour une pâtisserie</span>
                         <h3>Berndé By Kiné</h3>
                         <p>Application de gestion des commandes et du stock pour une pâtisserie, de la maquette Figma au développement...</p>
-                        <span class="view-details">Voir les détails</span>
+                        <div class="tags">
+                            <span class="tag tag-code" title="Technologies">Next.js / TypeScript / Supabase</span>
+                            <span class="tag tag-gestion" title="Ce que ça règle">Commandes et stock</span>
+                        </div>
                     </div>
                 </article>
 
-                <article class="project-card" data-category="gestion" data-project-id="monbudget" tabindex="0" role="button" aria-label="Voir les détails : Mon Budget">
-                    <div class="project-img-container">
-                        <img src="assets/mon_budget.jpg" alt="Mon Budget" class="project-img" loading="lazy" style="object-position: top;">
+                <article class="project-card" id="projet-monbudget" data-category="gestion" data-project-id="monbudget" tabindex="0" role="button" aria-label="Voir les détails : Mon Budget">
+                    <div class="screen">
+                        <div class="device device-phone"><img src="assets/mon_budget.jpg" alt="Mon Budget" class="project-img" loading="lazy"></div>
                     </div>
                     <div class="project-info">
-                        <span class="project-tag">JavaScript / PWA / Firebase</span>
+                        
                         <h3>Mon Budget</h3>
                         <p>Application web installable de gestion de budget : dépenses, épargne, bilan, hors connexion et synchronisée...</p>
-                        <span class="view-details">Voir les détails</span>
+                        <div class="tags">
+                            <span class="tag tag-code" title="Technologies">JavaScript / PWA / Firebase</span>
+                            <span class="tag tag-gestion" title="Ce que ça règle">Budget et épargne</span>
+                        </div>
                     </div>
                 </article>
 
-                <article class="project-card" data-category="gestion" data-project-id="7" tabindex="0" role="button" aria-label="Voir les détails : Yaram Jangat">
-                    <div class="project-img-container">
-                        <img src="assets/yaram_jangat.png" alt="Yaram Jangat" class="project-img" loading="lazy">
+                <article class="project-card" id="projet-7" data-category="gestion" data-project-id="7" tabindex="0" role="button" aria-label="Voir les détails : Yaram Jangat">
+                    <div class="screen">
+                        <div class="device device-window"><img src="assets/yaram_jangat.png" alt="Yaram Jangat" class="project-img" loading="lazy"></div>
                     </div>
                     <div class="project-info">
-                        <span class="project-tag">WinDev / HFSQL / WLanguage</span>
+                        <span class="screen-context">Projet de soutenance</span>
                         <h3>Yaram Jangat</h3>
                         <p>Application de bureau de gestion de rendez-vous et de suivi médical des patients réalisée pour ma soutenance...</p>
-                        <span class="view-details">Voir les détails</span>
+                        <div class="tags">
+                            <span class="tag tag-code" title="Technologies">WinDev / HFSQL / WLanguage</span>
+                            <span class="tag tag-gestion" title="Ce que ça règle">Rendez-vous et suivi patients</span>
+                        </div>
                     </div>
                 </article>
 
-                <article class="project-card" data-category="gestion" data-project-id="8" tabindex="0" role="button" aria-label="Voir les détails : GesSchool">
-                    <div class="project-img-container">
-                        <img src="assets/ges_school.jpg" alt="GesSchool" class="project-img" loading="lazy">
+                <article class="project-card" id="projet-8" data-category="gestion" data-project-id="8" tabindex="0" role="button" aria-label="Voir les détails : GesSchool">
+                    <div class="screen">
+                        <div class="device device-window"><img src="assets/ges_school.jpg" alt="GesSchool" class="project-img" loading="lazy"></div>
                     </div>
                     <div class="project-info">
-                        <span class="project-tag">C# / SQL Server / Windows Forms</span>
+                        
                         <h3>GesSchool</h3>
                         <p>Application de bureau de gestion d'établissement scolaire pilotant l'administration des élèves, classes et notes...</p>
-                        <span class="view-details">Voir les détails</span>
+                        <div class="tags">
+                            <span class="tag tag-code" title="Technologies">C# / SQL Server / Windows Forms</span>
+                            <span class="tag tag-gestion" title="Ce que ça règle">Élèves, classes et notes</span>
+                        </div>
                     </div>
                 </article>
 
-                <article class="project-card" data-category="gestion" data-project-id="9" tabindex="0" role="button" aria-label="Voir les détails : Gestion des Ventes">
-                    <div class="project-img-container">
-                        <img src="assets/gestion_ventes.jpg" alt="Gestion des Ventes" class="project-img" loading="lazy">
+                <article class="project-card" id="projet-9" data-category="gestion" data-project-id="9" tabindex="0" role="button" aria-label="Voir les détails : Gestion des Ventes">
+                    <div class="screen">
+                        <div class="device device-window"><img src="assets/gestion_ventes.jpg" alt="Gestion des Ventes" class="project-img" loading="lazy"></div>
                     </div>
                     <div class="project-info">
-                        <span class="project-tag">C# / Windows Forms / SQL Server</span>
+                        
                         <h3>Gestion des Ventes</h3>
                         <p>Logiciel Windows Form d'administration de transactions commerciales, facturation et suivi d'inventaire...</p>
-                        <span class="view-details">Voir les détails</span>
+                        <div class="tags">
+                            <span class="tag tag-code" title="Technologies">C# / Windows Forms / SQL Server</span>
+                            <span class="tag tag-gestion" title="Ce que ça règle">Facturation et inventaire</span>
+                        </div>
                     </div>
                 </article>
 
-                <article class="project-card" data-category="gestion" data-project-id="10" tabindex="0" role="button" aria-label="Voir les détails : MDIParent MySQL">
-                    <div class="project-img-container">
-                        <img src="assets/mdi_parent_mysql.jpg" alt="MDIParent MySQL" class="project-img" loading="lazy">
+                <article class="project-card" id="projet-10" data-category="gestion" data-project-id="10" tabindex="0" role="button" aria-label="Voir les détails : MDIParent MySQL">
+                    <div class="screen">
+                        <div class="device device-window"><img src="assets/mdi_parent_mysql.jpg" alt="MDIParent MySQL" class="project-img" loading="lazy"></div>
                     </div>
                     <div class="project-info">
-                        <span class="project-tag">C# / MySQL / Windows Forms</span>
+                        
                         <h3>MDIParent MySQL</h3>
                         <p>Application d'administration multi-fenêtres (MDI Parent) connectée dynamiquement à une base MySQL...</p>
-                        <span class="view-details">Voir les détails</span>
+                        <div class="tags">
+                            <span class="tag tag-code" title="Technologies">C# / MySQL / Windows Forms</span>
+                            <span class="tag tag-gestion" title="Ce que ça règle">Administration des données</span>
+                        </div>
                     </div>
                 </article>
 
-                <article class="project-card" data-category="gestion" data-project-id="11" tabindex="0" role="button" aria-label="Voir les détails : CRUD Scolaire">
-                    <div class="project-img-container">
-                        <img src="assets/crud_scolaire.jpg" alt="CRUD Scolaire" class="project-img" loading="lazy">
+                <article class="project-card" id="projet-11" data-category="gestion" data-project-id="11" tabindex="0" role="button" aria-label="Voir les détails : CRUD Scolaire">
+                    <div class="screen">
+                        <div class="device device-window"><img src="assets/crud_scolaire.jpg" alt="CRUD Scolaire" class="project-img" loading="lazy"></div>
                     </div>
                     <div class="project-info">
-                        <span class="project-tag">C# / Windows Forms / SQL Server</span>
+                        
                         <h3>CRUD Scolaire</h3>
                         <p>Un projet d'application de gestion d'étudiants implémentant les opérations fondamentales de CRUD...</p>
-                        <span class="view-details">Voir les détails</span>
+                        <div class="tags">
+                            <span class="tag tag-code" title="Technologies">C# / Windows Forms / SQL Server</span>
+                            <span class="tag tag-gestion" title="Ce que ça règle">Gestion d'étudiants</span>
+                        </div>
                     </div>
                 </article>
 
-                <article class="project-card" data-category="web" data-project-id="juus" tabindex="0" role="button" aria-label="Voir les détails : JUUS – Site vitrine animé">
-                    <div class="project-img-container">
-                        <img src="assets/juus_site.jpg" alt="JUUS – Site vitrine animé" class="project-img" loading="lazy">
+                <article class="project-card" id="projet-juus" data-category="web" data-project-id="juus" tabindex="0" role="button" aria-label="Voir les détails : JUUS – Site vitrine animé">
+                    <div class="screen">
+                        <div class="device device-window"><img src="assets/juus_site.jpg" alt="JUUS – Site vitrine animé" class="project-img" loading="lazy"></div>
                     </div>
                     <div class="project-info">
-                        <span class="project-tag">HTML5 / CSS3 / GSAP</span>
+                        <span class="screen-context">Pour une marque de jus</span>
                         <h3>JUUS – Site vitrine animé</h3>
                         <p>Site vitrine animé pour une marque de jus, avec animations au défilement en GSAP...</p>
-                        <span class="view-details">Voir les détails</span>
+                        <div class="tags">
+                            <span class="tag tag-code" title="Technologies">HTML5 / CSS3 / GSAP</span>
+                            <span class="tag tag-gestion" title="Ce que ça règle">Vitrine de marque</span>
+                        </div>
                     </div>
                 </article>
 
-                <article class="project-card" data-category="web" data-project-id="6" tabindex="0" role="button" aria-label="Voir les détails : Portfolio Personnel">
-                    <div class="project-img-container">
-                        <img src="assets/portfolio_site.png" alt="Portfolio Personnel" class="project-img" loading="lazy">
+                <article class="project-card" id="projet-6" data-category="web" data-project-id="6" tabindex="0" role="button" aria-label="Voir les détails : Portfolio Personnel">
+                    <div class="screen">
+                        <div class="device device-window"><img src="assets/portfolio_site.png" alt="Portfolio Personnel" class="project-img" loading="lazy"></div>
                     </div>
                     <div class="project-info">
-                        <span class="project-tag">HTML5 / CSS3 / JavaScript</span>
+                        <span class="screen-context">Ce site</span>
                         <h3>Portfolio Personnel</h3>
                         <p>Conception et développement de ce portfolio professionnel complet intégrant un mode sombre dynamique...</p>
-                        <span class="view-details">Voir les détails</span>
+                        <div class="tags">
+                            <span class="tag tag-code" title="Technologies">HTML5 / CSS3 / JavaScript</span>
+                            <span class="tag tag-gestion" title="Ce que ça règle">Présentation professionnelle</span>
+                        </div>
                     </div>
                 </article>
 
-                <article class="project-card" data-category="web" data-project-id="4" tabindex="0" role="button" aria-label="Voir les détails : Valentine Site">
-                    <div class="project-img-container">
-                        <img src="assets/valentine_site.jpg" alt="Valentine Site" class="project-img" loading="lazy">
+                <article class="project-card" id="projet-4" data-category="web" data-project-id="4" tabindex="0" role="button" aria-label="Voir les détails : Valentine Site">
+                    <div class="screen">
+                        <div class="device device-window"><img src="assets/valentine_site.jpg" alt="Valentine Site" class="project-img" loading="lazy"></div>
                     </div>
                     <div class="project-info">
-                        <span class="project-tag">HTML5 / CSS3 / JavaScript</span>
+                        <span class="screen-context">Saint-Valentin</span>
                         <h3>Valentine Site</h3>
                         <p>Un site internet interactif et romantique créé spécialement pour la Saint-Valentin avec animations CSS...</p>
-                        <span class="view-details">Voir les détails</span>
+                        <div class="tags">
+                            <span class="tag tag-code" title="Technologies">HTML5 / CSS3 / JavaScript</span>
+                            <span class="tag tag-gestion" title="Ce que ça règle">Site événementiel</span>
+                        </div>
                     </div>
                 </article>
 
-                <article class="project-card" data-category="web" data-project-id="5" tabindex="0" role="button" aria-label="Voir les détails : Neenawaw">
-                    <div class="project-img-container">
-                        <img src="assets/neenawaw.jpg" alt="Neenawaw" class="project-img" loading="lazy" style="object-position: top;">
+                <article class="project-card" id="projet-5" data-category="web" data-project-id="5" tabindex="0" role="button" aria-label="Voir les détails : Neenawaw">
+                    <div class="screen">
+                        <div class="device device-window"><img src="assets/neenawaw.jpg" alt="Neenawaw" class="project-img" loading="lazy"></div>
                     </div>
                     <div class="project-info">
-                        <span class="project-tag">HTML5 / CSS3 / JavaScript</span>
+                        <span class="screen-context">Demande en mariage</span>
                         <h3>Neenawaw</h3>
                         <p>Site de storytelling interactif pour une demande en mariage, avec compte à rebours et carte de localisation...</p>
-                        <span class="view-details">Voir les détails</span>
+                        <div class="tags">
+                            <span class="tag tag-code" title="Technologies">HTML5 / CSS3 / JavaScript</span>
+                            <span class="tag tag-gestion" title="Ce que ça règle">Site événementiel</span>
+                        </div>
                     </div>
                 </article>
 
@@ -484,11 +515,9 @@
         </div>
     </section>
 
-    <!-- Section Contact -->
-    <section class="section section-sheet" id="contact">
+    <section class="section section-bissap" id="contact">
         <div class="page">
             <h2 class="section-title">Me contacter</h2>
-
             <div class="contact-grid">
                 <div class="contact-info">
                     <h3 class="sub-title">Parlons de vos besoins</h3>
@@ -592,6 +621,6 @@
         </div>
     </div>
 
-    <script src="app.js"></script>
+    <script src="app.js?v=20261215b"></script>
 </body>
 </html>
