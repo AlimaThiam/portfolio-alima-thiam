@@ -4,10 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CV - Alima Thiam</title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <style>
+/* Passe légère : même contenu, même mise en page, mais titres lisibles par
+   les logiciels de tri (pas de majuscules espacées), encre bleue du
+   portfolio, espacements sur une grille de 4 px, pas de pastilles. */
 * { margin:0; padding:0; box-sizing:border-box; }
-body { font-family:'Outfit',sans-serif; background:#f0f0f0; color:#222; font-size:12px; line-height:1.45; }
+:root {
+  --ink:#18265e;      /* encre bleu-noir, comme le portfolio */
+  --text:#2b3150;
+  --soft:#525a78;
+  --muted:#6b7290;
+  --red:#b4232a;      /* dates, comme le portfolio */
+  --rule:#d5dbe6;
+  --side:#f4f6f9;
+}
+body { font-family:'Archivo',Arial,sans-serif; background:#eceef2; color:var(--text); font-size:12px; line-height:1.45; }
 
 @media print {
   @page { size: A4 portrait; margin: 0; }
@@ -16,143 +28,85 @@ body { font-family:'Outfit',sans-serif; background:#f0f0f0; color:#222; font-siz
   .dl-btn { display:none !important; }
 }
 
-/* PAGE (Format A4 Portrait : 210mm x 297mm = 21cm x 29.7cm) */
+/* PAGE (A4 portrait : 210mm x 297mm) */
 .page {
-  width:210mm;
-  min-height:297mm;
-  max-height:297mm;
-  margin:0 auto 30px;
-  background:white;
-  border-radius:4px;
-  box-shadow:0 4px 20px rgba(0,0,0,0.08);
-  overflow:hidden;
-  display:flex;
-  flex-direction:column;
+  width:210mm; min-height:297mm; max-height:297mm;
+  margin:0 auto 32px; background:white;
+  box-shadow:0 4px 16px rgba(20,24,40,0.08);
+  overflow:hidden; display:flex; flex-direction:column;
 }
 
-/* HEADER */
-.cv-header {
-  padding:24px 30px 16px;
-  border-bottom:2.5px solid #4b47b0;
-}
-.cv-header h1 { font-size:26px; font-weight:700; color:#1a1a2e; }
-.cv-header .role { font-size:13px; color:#4b47b0; font-weight:600; margin-top:2px; }
-.cv-header .contacts {
-  display:flex; flex-wrap:wrap; gap:14px;
-  margin-top:10px; font-size:11.5px; color:#555;
-}
-.cv-header .contacts a { color:#555; text-decoration:none; }
-.cv-header .contacts span,
-.cv-header .contacts a { display:flex; align-items:center; gap:4px; }
+/* EN-TÊTE */
+.cv-header { padding:24px 32px 16px; border-bottom:2px solid var(--ink); }
+.cv-header h1 { font-size:28px; font-weight:800; font-variation-settings:"wdth" 75; color:var(--ink); line-height:1.1; }
+.cv-header .role { font-size:13px; color:var(--text); font-weight:600; margin-top:4px; }
+.cv-header .contacts { display:flex; flex-wrap:wrap; gap:4px 16px; margin-top:8px; font-size:11.5px; color:var(--soft); }
+.cv-header .contacts a { color:var(--soft); text-decoration:none; }
 
-/* BODY */
-.cv-body { display:grid; grid-template-columns:1fr 230px; flex:1; }
+/* CORPS */
+.cv-body { display:grid; grid-template-columns:1fr 232px; flex:1; }
+.col-main { padding:20px 24px 16px 32px; }
+.col-side { padding:20px 20px 16px; background:var(--side); border-left:1px solid var(--rule); }
 
-/* MAIN */
-.col-main { padding:18px 22px 16px 30px; }
-
-/* SIDE */
-.col-side {
-  padding:18px 18px 16px 18px;
-  background:#f7f7fb;
-  border-left:1px solid #e8e8f0;
-}
-
-/* SECTION */
+/* RUBRIQUES : texte normal, pas de majuscules espacées */
 .sec { margin-bottom:20px; }
 .sec:last-child { margin-bottom:0; }
-.sec-title {
-  font-size:9.5px; font-weight:700; text-transform:uppercase;
-  letter-spacing:1.5px; color:#4b47b0;
-  border-bottom:1px solid #dddaf8;
-  padding-bottom:3px; margin-bottom:9px;
+.sec-title, .side-title {
+  font-size:13px; font-weight:700; color:var(--ink);
+  border-bottom:1px solid var(--rule);
+  padding-bottom:4px; margin-bottom:8px;
 }
-
-/* EXP */
-.exp { margin-bottom:15px; }
-.exp:last-child { margin-bottom:0; }
-.exp-top { display:flex; justify-content:space-between; align-items:flex-start; gap:6px; }
-.exp-title { font-size:12.8px; font-weight:600; color:#1a1a2e; line-height:1.2; }
-.exp-date {
-  font-size:9.5px; color:#4b47b0; font-weight:600;
-  background:#eeeeff; padding:1px 6px; border-radius:12px;
-  white-space:nowrap; flex-shrink:0;
-}
-.exp-co { font-size:11.6px; color:#4b47b0; font-weight:500; margin:1px 0 3px; }
-.exp-bullets { list-style:none; }
-.exp-bullets li {
-  font-size:11.8px; color:#555; line-height:1.55;
-  padding-left:10px; position:relative; margin-bottom:1px;
-}
-.exp-bullets strong { color:#1a1a2e; font-weight:600; }
-.exp-bullets li::before {
-  content:"-"; position:absolute; left:0; color:#4b47b0;
-}
-
-/* SIDE SECTION */
-.side-sec { margin-bottom:17px; }
+.side-sec { margin-bottom:16px; }
 .side-sec:last-child { margin-bottom:0; }
-.side-title {
-  font-size:9.5px; font-weight:700; text-transform:uppercase;
-  letter-spacing:1.5px; color:#4b47b0;
-  border-bottom:1px solid #dddaf8;
-  padding-bottom:3px; margin-bottom:8px;
-}
 
-/* SKILLS */
-.sk { margin-bottom:7px; }
-.sk-name { font-size:11px; color:#333; margin-bottom:2px; }
-.sk-bar { height:3.5px; background:#e0dff5; border-radius:10px; overflow:hidden; }
-.sk-fill { height:100%; background:#4b47b0; border-radius:10px; }
+.profile { font-size:12px; color:var(--text); line-height:1.55; }
 
-/* EDU */
-.edu { margin-bottom:10px; }
+/* EXPÉRIENCES */
+.exp { margin-bottom:12px; }
+.exp:last-child { margin-bottom:0; }
+.exp-top { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+.exp-title { font-size:12.8px; font-weight:600; color:var(--ink); line-height:1.25; }
+.exp-date { font-size:10.5px; color:var(--red); font-weight:600; white-space:nowrap; flex-shrink:0; font-variant-numeric:tabular-nums; }
+.exp-co { font-size:11.5px; color:var(--soft); font-weight:500; margin:0 0 4px; }
+.exp-bullets { list-style:none; }
+.exp-bullets li { font-size:11.8px; color:var(--text); line-height:1.5; padding-left:12px; position:relative; }
+.exp-bullets strong { color:var(--ink); font-weight:600; }
+.exp-bullets li::before { content:"-"; position:absolute; left:0; color:var(--muted); }
+
+/* COMPÉTENCES : listes simples, lisibles par les logiciels */
+.sk-group { margin-bottom:8px; }
+.sk-group:last-child { margin-bottom:0; }
+.sk-label { font-size:11px; font-weight:600; color:var(--ink); margin-bottom:0; }
+.sk-list { font-size:11px; color:var(--text); line-height:1.5; }
+
+/* FORMATIONS */
+.edu { margin-bottom:8px; }
 .edu:last-child { margin-bottom:0; }
-.edu-deg { font-size:11px; font-weight:600; color:#1a1a2e; line-height:1.2; }
-.edu-sch { font-size:10.5px; color:#4b47b0; }
-.edu-date { font-size:10px; color:#888; }
+.edu-deg { font-size:11px; font-weight:600; color:var(--ink); line-height:1.3; }
+.edu-sch { font-size:10.5px; color:var(--soft); }
+.edu-date { font-size:10px; color:var(--red); font-weight:600; font-variant-numeric:tabular-nums; }
 
-/* LANG */
-.lang { display:flex; justify-content:space-between; margin-bottom:6px; }
+/* LANGUES */
+.lang { display:flex; justify-content:space-between; gap:8px; margin-bottom:4px; font-size:11px; }
 .lang:last-child { margin-bottom:0; }
-.lang-name { font-size:11px; }
-.lang-lv { font-size:10px; color:#4b47b0; font-weight:600; }
+.lang-lv { color:var(--soft); }
 
-/* HOBBY */
-.hobbies { display:flex; flex-wrap:wrap; gap:4px; }
-.hobby-tag {
-  background:#eeeeff; color:#4b47b0;
-  font-size:10px; font-weight:500;
-  padding:2px 7px; border-radius:12px;
-}
+.plain { font-size:11px; color:var(--text); line-height:1.5; }
 
-/* SOFT */
-.soft-tag {
-  display:inline-block; background:#eeeeff; color:#4b47b0;
-  font-size:10px; font-weight:500;
-  padding:2px 7px; border-radius:12px;
-  margin:0 3px 4px 0;
+/* BOUTON (écran seulement) */
+.dl-btn { text-align:center; padding:16px 0 12px; }
+.dl-btn a {
+  display:inline-block; background:var(--ink); color:white; text-decoration:none;
+  padding:8px 20px; border-radius:2px; font-size:12.5px; font-weight:600;
 }
-.dl-btn { text-align:center; padding:14px 0 10px; }
-.dl-btn button {
-  background:#4b47b0; color:white; border:none;
-  padding:8px 22px; border-radius:20px; font-size:12.5px;
-  font-family:'Outfit',sans-serif; font-weight:600; cursor:pointer;
-  display:inline-flex; align-items:center; gap:6px;
-  transition:opacity 0.2s;
-  box-shadow:0 2px 10px rgba(75,71,176,0.3);
-}
-.dl-btn button:hover { opacity:0.85; }
+.dl-btn a:hover { background:var(--red); }
 @media print { .dl-btn { display:none; } }
 </style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 <body>
 
 <div class="dl-btn">
-  <a href="CV_Alima_Thiam_Mobile.pdf" download="CV_Alima_Thiam_Mobile.pdf" style="text-decoration:none;">
-    <button type="button">&#11015;&#65039; Telecharger le CV en PDF</button>
-  </a>
+  <a href="CV_Alima_Thiam_Mobile.pdf" download="CV_Alima_Thiam_Mobile.pdf">Télécharger le CV en PDF</a>
 </div>
 
 <div class="page" id="cv-page">
@@ -160,13 +114,14 @@ body { font-family:'Outfit',sans-serif; background:#f0f0f0; color:#222; font-siz
   <!-- HEADER -->
   <div class="cv-header">
     <h1>Alima Thiam</h1>
-    <div class="role">Développeuse Mobile &amp; Web &mdash; Développement APK &amp; Plateforme Mobile</div>
+    <div class="role">Développeuse Full Stack &mdash; Web &amp; Mobile (Angular, Python, Laravel, Flutter)</div>
     <div class="contacts">
-      <span>&#128205; Tivaouane Peulh, Dakar &mdash; Présentiel ou télétravail</span>
-      <a href="tel:+221776847316">&#128222; 77 684 73 16</a>
-      <a href="mailto:alimathiam48@gmail.com">&#128231; alimathiam48@gmail.com</a>
-      <a href="https://alimathiam.github.io/portfolio-alima-thiam/" target="_blank">&#127760; Portfolio</a>
-      <a href="https://github.com/AlimaThiam" target="_blank">&#128187; GitHub</a>
+      <span>Tivaouane Peulh, Dakar, Sénégal &mdash; présentiel ou télétravail</span>
+      <a href="tel:+221776847316">+221 77 684 73 16</a>
+      <a href="mailto:alimathiam48@gmail.com">alimathiam48@gmail.com</a>
+      <a href="https://www.linkedin.com/in/alima-thiam-11053b235" target="_blank">linkedin.com/in/alima-thiam-11053b235</a>
+      <a href="https://alimathiam.github.io/portfolio-alima-thiam/" target="_blank">alimathiam.github.io/portfolio-alima-thiam</a>
+      <a href="https://github.com/AlimaThiam" target="_blank">github.com/AlimaThiam</a>
     </div>
   </div>
 
@@ -178,18 +133,18 @@ body { font-family:'Outfit',sans-serif; background:#f0f0f0; color:#222; font-siz
 
       <!-- PROFIL -->
       <div class="sec">
-        <div class="sec-title">Profil</div>
-        <p style="font-size:12px;color:#444;line-height:1.55;">
-          Double licenciée en Développement Web &amp; Mobile (UNCHK) et en Informatique de Gestion (ISI).
-          Passionnée par le développement d'applications mobiles et les systèmes d'information.
-          Expérience en entreprise sur des projets mobiles concrets (GMAO, SENELEC).
-          Rigoureuse, autonome et disponible immédiatement, en présentiel ou en télétravail.
+        <div class="sec-title">Résumé du profil</div>
+        <p class="profile">
+          Développeuse full stack, titulaire de deux licences en informatique (mention Bien) et en Master 1 à l'UN-CHK.
+          Expérience en entreprise sur des applications web et mobiles de gestion (GMAO, SENELEC) : back-end Python
+          et Laravel, front-end Angular, mobile Flutter, bases de données SQL. Double compétence en informatique de gestion
+          (facturation, suivi des créances). Rigoureuse, autonome, disponible immédiatement, en présentiel ou en télétravail.
         </p>
       </div>
 
       <!-- EXPERIENCES -->
       <div class="sec">
-        <div class="sec-title">Expériences Professionnelles</div>
+        <div class="sec-title">Expériences professionnelles</div>
 
         <div class="exp">
           <div class="exp-top">
@@ -262,12 +217,13 @@ body { font-family:'Outfit',sans-serif; background:#f0f0f0; color:#222; font-siz
 
       <!-- PROJETS -->
       <div class="sec">
-        <div class="sec-title">Projets Réalisés</div>
+        <div class="sec-title">Projets réalisés</div>
         <ul class="exp-bullets">
           <li><strong>Application GMAO SENELEC</strong> (Flutter, Laravel, MySQL) : suivi du parc technique, web et mobile</li>
           <li><strong>Yaram Jangat</strong> (WinDev, HFSQL) : gestion de rendez-vous et suivi médical des patients</li>
           <li><strong>GesSchool</strong> (C#, SQL Server) : gestion scolaire &ndash; élèves, classes, notes et bulletins</li>
-          <li><strong>Gestion des Ventes</strong> (C#, SQL Server) : ventes, facturation et suivi de stock</li>
+          <li><strong>Mon Budget</strong> (JavaScript, PWA, Firebase) : application web installable de gestion de budget, hors connexion et synchronisée</li>
+          <li><strong>Berndé By Kiné</strong> (Next.js, TypeScript, Supabase, Figma) : gestion des commandes et du stock d'une pâtisserie</li>
         </ul>
       </div>
 
@@ -278,23 +234,19 @@ body { font-family:'Outfit',sans-serif; background:#f0f0f0; color:#222; font-siz
 
       <!-- COMPETENCES -->
       <div class="side-sec">
-        <div class="side-title">Compétences Techniques</div>
-
-        <p style="font-size:10px;font-weight:700;color:#888;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px;">Mobile &amp; APK</p>
-        <div class="sk"><div class="sk-name">Android / Flutter</div><div class="sk-bar"><div class="sk-fill" style="width:75%"></div></div></div>
-        <div class="sk"><div class="sk-name">WinDev / WLanguage</div><div class="sk-bar"><div class="sk-fill" style="width:85%"></div></div></div>
-        <div class="sk"><div class="sk-name">Responsive / Mobile-First</div><div class="sk-bar"><div class="sk-fill" style="width:90%"></div></div></div>
-
-        <p style="font-size:10px;font-weight:700;color:#888;margin:12px 0 6px;text-transform:uppercase;letter-spacing:1px;">Web &amp; Backend</p>
-        <div class="sk"><div class="sk-name">JavaScript / HTML5 / CSS3</div><div class="sk-bar"><div class="sk-fill" style="width:90%"></div></div></div>
-        <div class="sk"><div class="sk-name">PHP / Laravel</div><div class="sk-bar"><div class="sk-fill" style="width:80%"></div></div></div>
-        <div class="sk"><div class="sk-name">C# / .NET Core</div><div class="sk-bar"><div class="sk-fill" style="width:80%"></div></div></div>
-
-        <p style="font-size:10px;font-weight:700;color:#888;margin:12px 0 6px;text-transform:uppercase;letter-spacing:1px;">Données &amp; Outils</p>
-        <div class="sk"><div class="sk-name">MySQL / SQL Server / HFSQL</div><div class="sk-bar"><div class="sk-fill" style="width:90%"></div></div></div>
-        <div class="sk"><div class="sk-name">Git / GitHub</div><div class="sk-bar"><div class="sk-fill" style="width:85%"></div></div></div>
-        <div class="sk"><div class="sk-name">Figma / UI-UX Design</div><div class="sk-bar"><div class="sk-fill" style="width:80%"></div></div></div>
-        <div class="sk"><div class="sk-name">Power BI / DAX</div><div class="sk-bar"><div class="sk-fill" style="width:80%"></div></div></div>
+        <div class="side-title">Compétences techniques</div>
+        <div class="sk-group">
+          <p class="sk-label">Mobile &amp; APK</p>
+          <p class="sk-list">Android / Flutter, WinDev / WLanguage, Responsive / Mobile-First</p>
+        </div>
+        <div class="sk-group">
+          <p class="sk-label">Web &amp; Backend</p>
+          <p class="sk-list">JavaScript / HTML5 / CSS3, Python / FastAPI, Angular / TypeScript, PHP / Laravel, C# / .NET Core</p>
+        </div>
+        <div class="sk-group">
+          <p class="sk-label">Données &amp; Outils</p>
+          <p class="sk-list">MySQL / SQL Server / HFSQL, Git / GitHub, Figma / UI-UX Design, Power BI / DAX</p>
+        </div>
       </div>
 
       <!-- FORMATIONS -->
@@ -306,12 +258,12 @@ body { font-family:'Outfit',sans-serif; background:#f0f0f0; color:#222; font-siz
           <div class="edu-date">2026 &ndash; en cours</div>
         </div>
         <div class="edu">
-          <div class="edu-deg">Licence &mdash; Développement Web &amp; Mobile</div>
+          <div class="edu-deg">Licence &mdash; Développement Web &amp; Mobile, mention Bien</div>
           <div class="edu-sch">UNCHK &mdash; Cheikh Hamidou Kane</div>
           <div class="edu-date">2021 &ndash; 2024</div>
         </div>
         <div class="edu">
-          <div class="edu-deg">Licence IAGE &mdash; Informatique de Gestion</div>
+          <div class="edu-deg">Licence IAGE &mdash; Informatique de Gestion, mention Bien</div>
           <div class="edu-sch">ISI &mdash; Institut Supérieur d'Informatique</div>
           <div class="edu-date">2021 &ndash; 2024</div>
         </div>
@@ -325,54 +277,25 @@ body { font-family:'Outfit',sans-serif; background:#f0f0f0; color:#222; font-siz
       <!-- LANGUES -->
       <div class="side-sec">
         <div class="side-title">Langues</div>
-        <div class="lang"><span class="lang-name">Wolof</span><span class="lang-lv">Langue maternelle</span></div>
-        <div class="lang"><span class="lang-name">Français</span><span class="lang-lv">Professionnel</span></div>
-        <div class="lang"><span class="lang-name">Anglais</span><span class="lang-lv">Intermédiaire</span></div>
+        <div class="lang"><span>Wolof</span><span class="lang-lv">Langue maternelle</span></div>
+        <div class="lang"><span>Français</span><span class="lang-lv">Professionnel</span></div>
+        <div class="lang"><span>Anglais</span><span class="lang-lv">Intermédiaire (B1)</span></div>
       </div>
 
       <!-- SOFT SKILLS -->
       <div class="side-sec">
         <div class="side-title">Soft Skills</div>
-        <span class="soft-tag">Rigueur</span>
-        <span class="soft-tag">Autonomie</span>
-        <span class="soft-tag">Travail en équipe</span>
-        <span class="soft-tag">Respect des délais</span>
-        <span class="soft-tag">Sens du service</span>
+        <p class="plain">Rigueur, Autonomie, Travail en équipe, Respect des délais, Sens du service</p>
       </div>
 
       <!-- HOBBIES -->
       <div class="side-sec">
         <div class="side-title">Hobbies</div>
-        <div class="hobbies">
-          <span class="hobby-tag">Veille technologique</span>
-          <span class="hobby-tag">Lecture</span>
-          <span class="hobby-tag">Design créatif</span>
-          <span class="hobby-tag">Intelligence Artificielle</span>
-        </div>
+        <p class="plain">Veille technologique, Lecture, Design créatif, Intelligence Artificielle</p>
       </div>
 
     </div>
   </div>
 </div>
-
-<script>
-function downloadCV() {
-  const element = document.getElementById('cv-page');
-  const opt = {
-    margin: [5, 5, 5, 5],
-    filename: 'CV_Alima_Thiam_Mobile.pdf',
-    image: { type: 'jpeg', quality: 0.98 },
-    html2canvas: { 
-      scale: 2, 
-      useCORS: true, 
-      letterRendering: true,
-      scrollY: 0
-    },
-    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-  };
-  html2pdf().set(opt).from(element).save();
-}
-</script>
-
 </body>
 </html>
